@@ -79,7 +79,3 @@ writer_agent/
   resources.py  # load resources from a folder
 run_writer.py   # terminal runner
 ```
-
-## Flow Diagram
-
-[![Architecture diagram of ahp-researcher-writer/ahp-researcher-writer](https://gitdiagram.com/ahp-researcher-writer/ahp-researcher-writer/diagram.png)](https://gitdiagram.com/ahp-researcher-writer/ahp-researcher-writer?utm_source=readme&utm_medium=picture)

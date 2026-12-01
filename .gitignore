@@ -1,2 +1,5 @@
-.env*
-!.env.example
+.env.example
+.env
+.venv/
+__pycache__/
+.DS_Store
