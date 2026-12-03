@@ -30,6 +30,13 @@ with its questions for the Researcher.
 
 `sample_data/research_brief.json` is test data. Replace it with real Researcher output.
 
+Before saving, the writer checks the draft for structural/citation issues and
+reviews its flow and consistency. A failed flow review clears the working
+sections and draft-bearing messages, then the writer rewrites the sections from
+scratch. The automatic review retry limit is two failures. Set
+`WRITER_REVIEW_MODEL` to use a different model for this review; by default it
+uses `WRITER_MODEL` or `openai:gpt-5-nano`.
+
 ## Test (no API key needed)
 
 ```bash
@@ -49,8 +56,9 @@ pytest
 | `create_outline` | Sets the title and section plan |
 | `write_section` | Writes or rewrites one section |
 | `read_draft` | Shows the whole draft as it stands |
+| `review_draft` | Reviews flow and consistency; clears a failed draft for a fresh rewrite |
 | `check_draft` | Checks sections, citations and length |
-| `save_draft` | Saves the markdown file (refuses if errors remain) |
+| `save_draft` | Saves the markdown file after flow review and checks pass |
 | `request_more_research` | Ends the turn and hands questions back to the Researcher |
 
 ## Input contract (shared with the Researcher team)
@@ -73,7 +81,7 @@ The writer reads a research brief in this JSON shape:
 writer_agent/
   state.py      # WriterState: resources, outline, sections, gaps
   logic.py      # plain Python helpers (unit-tested)
-  tools.py      # the 9 tools
+  tools.py      # the 10 tools
   prompts.py    # system prompt
   agent.py      # build_writer_agent()
   resources.py  # load resources from a folder

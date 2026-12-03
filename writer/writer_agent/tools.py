@@ -10,15 +10,29 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 
-from langchain.messages import ToolMessage
+from langchain.chat_models import init_chat_model
+from langchain_core.messages import (
+    BaseMessage,
+    HumanMessage,
+    RemoveMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain.tools import ToolRuntime, tool
 from langgraph.types import Command
 
-from . import logic
+from prompts import DRAFT_REVIEW_PROMPT
 
+from . import logic
+from .state import DraftReview
+
+MAX_REVIEW_FAILURES = 2
+DEFAULT_MODEL = "openai:gpt-5-nano"
+DRAFT_CONTENT_TOOLS = {"read_draft", "write_section"}
 
 def _output_dir() -> Path:
     path = Path(os.getenv("WRITER_OUTPUT_DIR", "output"))
@@ -26,12 +40,21 @@ def _output_dir() -> Path:
     return path
 
 
-def _reply(runtime: ToolRuntime, text: str, **updates) -> Command:
+def _reply(
+    runtime: ToolRuntime,
+    text: str,
+    *,
+    additional_messages: list[RemoveMessage] | None = None,
+    **updates,
+) -> Command:
     """Update state and answer the tool call in one step."""
     return Command(
         update={
             **updates,
-            "messages": [ToolMessage(text, tool_call_id=runtime.tool_call_id)],
+            "messages": [
+                *(additional_messages or []),
+                ToolMessage(text, tool_call_id=runtime.tool_call_id),
+            ],
         }
     )
 
@@ -42,6 +65,69 @@ def _objective(state: dict) -> str:
         if getattr(message, "type", "") == "human":
             return message.text if hasattr(message, "text") else str(message.content)
     return ""
+
+
+def _review_draft_text(objective: str, draft: str) -> DraftReview:
+    model_name = (
+        os.getenv("WRITER_REVIEW_MODEL")
+        or os.getenv("WRITER_MODEL")
+        or DEFAULT_MODEL
+    )
+    model = init_chat_model(model_name)
+    return model.with_structured_output(DraftReview).invoke(
+        [
+            SystemMessage(content=DRAFT_REVIEW_PROMPT),
+            HumanMessage(
+                content=(
+                    f"OBJECTIVE:\n{objective}\n\n"
+                    f"DRAFT TO REVIEW:\n<draft>\n{draft}\n</draft>"
+                )
+            ),
+        ]
+    )
+
+
+def _draft_history_removals(
+    messages: Sequence[BaseMessage], current_tool_call_id: str
+) -> list[RemoveMessage]:
+    """Remove old draft-bearing calls and their tool replies from active history."""
+    removed_ids: set[str] = set()
+    draft_call_ids: set[str] = set()
+
+    for message in messages:
+        tool_calls = getattr(message, "tool_calls", None) or []
+        if not any(
+            call.get("name") in DRAFT_CONTENT_TOOLS
+            and call.get("id") != current_tool_call_id
+            for call in tool_calls
+        ):
+            continue
+
+        message_id = getattr(message, "id", None)
+        if not message_id:
+            raise ValueError(
+                "Cannot clear a draft-bearing message without its message ID."
+            )
+        removed_ids.add(message_id)
+        # Remove every result paired with this AI message, preserving valid tool history.
+        draft_call_ids.update(
+            call["id"]
+            for call in tool_calls
+            if call.get("id") and call.get("id") != current_tool_call_id
+        )
+
+    for message in messages:
+        if getattr(message, "tool_call_id", None) in draft_call_ids:
+            message_id = getattr(message, "id", None)
+            if not message_id:
+                raise ValueError("Cannot clear a draft tool reply without its message ID.")
+            removed_ids.add(message_id)
+
+    return [
+        RemoveMessage(id=message.id)
+        for message in messages
+        if getattr(message, "id", None) in removed_ids
+    ]
 
 
 # ------------------------------------------------------------ 1. inputs
@@ -88,13 +174,23 @@ def create_outline(title: str, sections: list[str], runtime: ToolRuntime) -> Com
         return _reply(runtime, "The outline needs at least one section.")
     if len(set(clean)) != len(clean):
         return _reply(runtime, "Section headings must be unique.")
-    kept = {h: b for h, b in (runtime.state.get("sections") or {}).items() if h in clean}
+    kept = {
+        h: b
+        for h, b in (runtime.state.get("sections") or {}).items()
+        if h in clean
+    }
+    review_attempts = runtime.state.get("review_attempts", 0)
+    if runtime.state.get("review_status") in {"passed", "exhausted"}:
+        review_attempts = 0
     return _reply(
         runtime,
         f"Outline set: '{title}' with sections: {', '.join(clean)}.",
         title=title.strip(),
         outline=clean,
         sections=kept,
+        review_status="pending",
+        review_attempts=review_attempts,
+        saved_path=None,
     )
 
 
@@ -110,13 +206,25 @@ def write_section(heading: str, content: str, runtime: ToolRuntime) -> Command:
             f"'{heading}' is not in the outline {outline}. Use an outline heading, "
             "or update the outline with create_outline first.",
         )
+    if runtime.state.get("review_status") == "exhausted":
+        return _reply(
+            runtime,
+            "The automatic flow-review retry limit was reached. Start a new outline "
+            "or ask the user before continuing.",
+        )
     sections = dict(runtime.state.get("sections") or {})
     action = "Rewrote" if heading in sections else "Wrote"
     sections[heading] = content.strip()
+    review_attempts = runtime.state.get("review_attempts", 0)
+    if runtime.state.get("review_status") == "passed":
+        review_attempts = 0
     return _reply(
         runtime,
         f"{action} section '{heading}' ({logic.word_count(content)} words).",
         sections=sections,
+        review_status="pending",
+        review_attempts=review_attempts,
+        saved_path=None,
     )
 
 
@@ -129,6 +237,83 @@ def read_draft(runtime: ToolRuntime) -> str:
     sources = logic.extract_sources(state.get("resources") or {})
     return logic.render_markdown(
         state.get("title", ""), state["outline"], state.get("sections") or {}, sources
+    )
+
+
+@tool
+def review_draft(runtime: ToolRuntime) -> Command:
+    """Review draft flow and consistency. A failed review clears the draft so it
+    can be rewritten without the rejected prose in active message history."""
+    state = runtime.state
+    if state.get("review_status") == "exhausted":
+        return _reply(
+            runtime,
+            "Flow review failed too many times. The draft was cleared; stop automatic "
+            "rewrites and ask the user how they want to proceed.",
+        )
+    if state.get("review_status") == "passed":
+        return _reply(
+            runtime, "Flow review already passed; no draft changes were made."
+        )
+
+    outline = state.get("outline") or []
+    sections = state.get("sections") or {}
+    sources = logic.extract_sources(state.get("resources") or {})
+    checks = logic.check_draft(outline, sections, sources)
+    if checks["errors"]:
+        return _reply(
+            runtime,
+            "Complete the draft and fix its structural/citation errors before flow review:\n"
+            + "\n".join(checks["errors"]),
+        )
+
+    draft = logic.render_markdown(state.get("title", ""), outline, sections, sources)
+    review = _review_draft_text(_objective(state), draft)
+    if review.passed and review.issues:
+        raise ValueError("A passed draft review must not include issues.")
+    if review.passed:
+        return _reply(
+            runtime,
+            "Flow and consistency review passed.",
+            review_status="passed",
+            review_attempts=0,
+        )
+    if not review.issues:
+        raise ValueError("A failed draft review must include actionable issues.")
+
+    attempts = state.get("review_attempts", 0) + 1
+    exhausted = attempts >= MAX_REVIEW_FAILURES
+    issue_text = "\n".join(
+        f"- {issue.criterion}"
+        f"{' (' + ', '.join(issue.sections) + ')' if issue.sections else ''}: "
+        f"{issue.problem} Guidance: {issue.guidance}"
+        for issue in review.issues
+    )
+    if exhausted:
+        response = (
+            f"Flow review failed after {attempts} failures. The draft was cleared and "
+            "the automatic retry limit was reached. Stop and ask the user how to proceed.\n"
+            f"{issue_text}"
+        )
+        status = "exhausted"
+    else:
+        response = (
+            "Flow review failed. The draft was cleared from working state and active "
+            "message history. Rewrite every section from scratch using this feedback:\n"
+            f"{issue_text}"
+        )
+        status = "pending"
+
+    return _reply(
+        runtime,
+        response,
+        additional_messages=_draft_history_removals(
+            state.get("messages", []), runtime.tool_call_id
+        ),
+        sections={},
+        review_status=status,
+        review_attempts=attempts,
+        saved_path=None,
     )
 
 
@@ -155,9 +340,11 @@ def check_draft(runtime: ToolRuntime, target_words: int | None = None) -> str:
 
 @tool
 def save_draft(runtime: ToolRuntime) -> Command:
-    """Save the finished draft as a markdown file. Refuses if check_draft would
-    report errors. Call this once the draft is complete."""
+    """Save the finished draft as Markdown. Requires a passed flow review and
+    refuses drafts with structural/citation errors."""
     state = runtime.state
+    if state.get("review_status") != "passed": # refuses to save if review not passed
+        return _reply(runtime, "Not saved. The current draft must pass review_draft first.")
     outline = state.get("outline") or []
     sections = state.get("sections") or {}
     sources = logic.extract_sources(state.get("resources") or {})
@@ -203,6 +390,7 @@ WRITER_TOOLS = [
     create_outline,
     write_section,
     read_draft,
+    review_draft,
     check_draft,
     save_draft,
     request_more_research,
