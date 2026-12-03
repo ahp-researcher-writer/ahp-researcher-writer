@@ -570,3 +570,29 @@ Judgment: FAIL - assumes "modern", "safe", and "good schools" preferences
 <output_instructions>
 Carefully scan the brief for any details not explicitly provided by the user. Be strict - when in doubt about whether something was user-specified, lean toward FAIL.
 </output_instructions>"""
+
+STRUCTURE_PROMPT = """You convert research notes into structured findings.
+
+Research brief:
+{brief}
+
+Research notes:
+{text}
+
+Extract the findings as a list. For each finding:
+- claim: one self-contained factual statement, taken only from the notes above.
+- source_url: the exact URL the notes give for that claim. Leave it empty if the notes do not give one. Never invent or guess a URL.
+- source_title: the title of that source.
+- note: a caveat such as conflicting sources, a weak source, or a date limit. Leave it empty if there is none.
+
+Also list open_questions: parts of the brief that the notes do not answer.
+
+Rules:
+- One finding per factual claim; keep numbers, names and dates exactly as written.
+- Attach each claim to the source it came from. Only use URLs that appear in the research text; never invent one.
+- Return at most 25 findings: the most important, non-overlapping ones. Merge duplicates.
+- note: use it only for a real caveat (source conflict, outdated data, weak or non-scholarly source). Otherwise leave it empty. Never write your reasoning or instructions in any field.
+- Do not copy truncated text ending in "...": rewrite the claim as a complete sentence or leave it out.
+- Prefer academic, encyclopedia and official sources. For social media, blogs, vendor pages or aggregators, either skip the finding or say so in note.
+
+Do not add facts that are not in the notes. Set objective to the research brief."""
