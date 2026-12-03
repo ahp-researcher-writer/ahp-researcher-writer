@@ -1,527 +1,375 @@
 {
-  "objective": "I request a detailed, neutral, and fact-based overview of the three main branches of Islam—Sunni, Shia, and Ibadi—covering their historical origins and key split events, core theological and legal differences including major schools of jurisprudence, approximate global population shares, and main geographic distributions, relying on scholarly or authoritative sources such as academic publications, Pew Research, and reputable encyclopedias, and presenting all branches without favoring any; any dimensions not explicitly specified (e.g., specific modern political contexts, comparative theology with other religions, or detailed intra-branch sectarian variations beyond the major schools) should be treated as open considerations rather than assumed requirements.",
+  "objective": "Provide a factual, neutral, and scholarly overview of the three main branches of Islam — Sunni, Shia, and Ibadi — structured so that each branch is covered across the following dimensions:\n\n1. Historical origins and key events: For each branch, explain its historical emergence and the specific events behind the split (e.g., the succession dispute following the Prophet Muhammad's death, the Battle of Karbala, and other formative events for each tradition).\n\n2. Core theological differences: Identify the main doctrinal distinctions among the branches (e.g., views on leadership/imamate vs. caliphate, sources of religious authority).\n\n3. Core legal differences and schools of jurisprudence: Describe the major schools of Islamic law (madhhabs) associated with each branch (for example, the Sunni schools of Hanafi, Maliki, Shafi'i, and Hanbali; the Ja'fari school within Shia Islam and any other sub-schools; and the Ibadi school), noting how legal reasoning differs across branches.\n\n4. Approximate global population share: Provide each branch's estimated share of the global Muslim population, with figures where available.\n\n5. Main geographic distribution: Identify the primary regions and countries where each branch is concentrated.\n\nRequirements and constraints specified by the user:\n- Present all branches neutrally and impartially, without favoring or privileging any branch over another.\n- Keep the content factual and descriptive rather than normative.\n\nSources: Prioritize scholarly and authoritative references — academic publications, Pew Research Center data, and reputable encyclopedias (e.g., Encyclopaedia Britannica, Encyclopaedia of Islam). Prefer linking directly to the original source (journal article, official Pew report page, or encyclopedia entry) rather than secondary summaries or aggregator sites.\n\nOpen considerations (not specified by the user, to be treated as flexible): The user did not specify a target length, level of academic depth, whether to address internal subdivisions within each branch (e.g., Twelver vs. Ismaili vs. Zaydi Shia; the four Sunni madhhabs in detail), or how recent population figures should be. Investigate these as needed for completeness and treat any of these aspects as adaptable rather than fixed requirements.",
   "findings": [
     {
-      "claim": "The historical split between Sunni and Shia branches of Islam originated from political tensions following the death of the Prophet Muhammad.",
-      "source_url": "https://www.scribd.com/document/891113415/OceanofPDF-com-the-History-of-the-Sunni-and-Shia-Split-U-Jesse-Harasta",
-      "source_title": "Origins of the Sunni-Shia Split",
-      "note": "Weak source"
+      "claim": "The term 'Sunni' derives from 'sunna', referring to the Prophet's teachings and practices.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Attributed to CREST PDF in research text; not a direct quote but a synthesized statement from that source."
     },
     {
-      "claim": "The split outlines differing beliefs regarding leadership and legitimacy within the Islamic community.",
-      "source_url": "https://www.scribd.com/document/891113415/OceanofPDF-com-the-History-of-the-Sunni-and-Shia-Split-U-Jesse-Harasta",
-      "source_title": "Origins of the Sunni-Shia Split",
-      "note": ""
+      "claim": "After the death of the Prophet Muhammad in 632 CE, his companions (Sahabah) faced the question of succession; the majority accepted Abu Bakr, Muhammad's father-in-law and close companion, as the first Rashidun caliph.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Attributed to CREST PDF in research text."
     },
     {
-      "claim": "The split highlights the roles of Abu Bakr and Ali.",
-      "source_url": "https://www.scribd.com/document/891113415/OceanofPDF-com-the-History-of-the-Sunni-and-Shia-Split-U-Jesse-Harasta",
-      "source_title": "Origins of the Sunni-Shia Split",
-      "note": ""
+      "claim": "Abu Bakr was followed by Umar (634–644), Uthman (644–656), and Ali (656–661) as Rashidun caliphs.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Attributed to CREST PDF in research text."
     },
     {
-      "claim": "The ongoing ramifications of the division are significant, impacting geopolitical relations and internal conflicts in the Middle East today.",
-      "source_url": "https://www.scribd.com/document/891113415/OceanofPDF-com-the-History-of-the-Sunni-and-Shia-Split-U-Jesse-Harasta",
-      "source_title": "Origins of the Sunni-Shia Split",
-      "note": ""
+      "claim": "The early period saw the Ridda Wars (Wars of Apostasy) and the compilation of the Qur'an under Abu Bakr's caliphate.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Attributed to CREST PDF in research text."
     },
     {
-      "claim": "The split between Sunni and Shia agree on most of the fundamental beliefs and practices of Islam.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "The assassination of Caliph Uthman in 656 triggered the First Fitna (civil war), pitting Ali against Muawiyah I, governor of Syria.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Attributed to CREST PDF in research text."
     },
     {
-      "claim": "The bitter split between the two main sects within Islam goes back some 14 centuries.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "The conflict ended with the establishment of the Umayyad Caliphate in 661, with Hasan ibn Ali abdicating in Muawiyah's favor.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Attributed to CREST PDF in research text."
     },
     {
-      "claim": "The divide originated with a dispute over who should succeed the Prophet Muhammad as leader of the Islamic faith he introduced.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "Sunni Islam regards the first four caliphs as al-Khulafā' al-Rāshidūn (the Rightly Guided Caliphs).",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Attributed to CREST PDF in research text."
     },
     {
-      "claim": "The roots of the Sunni-Shia divide can be traced all the way back to the seventh century, soon after the death of the prophet Muhammad in A.D. 632.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "The separation of the two groups started after the death of the Prophet Muhammad; the majority believed his rightful successor was Abu Bakr, while a small group believed it should be Ali ibn Abi Talib, his cousin and son-in-law and father of his grandchildren.",
+      "source_url": "https://www.businessinsider.com/the-differences-between-shia-and-sunni-muslims-2015-10",
+      "source_title": "Business Insider — \"Differences Between Shia and Sunni Muslims\"",
+      "note": "Direct quote from Business Insider article."
     },
     {
-      "claim": "While most of Muhammad's followers thought that the other elite members of the Islamic community should choose his successor, a smaller group believed only someone from Muhammad's family—namely his cousin and son-in-law, Ali—should succeed him.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "The Sunni majority got their way, as Abu Bakr became the first Muslim caliph and successor of the prophet; although the divide was at first mostly political, over time it evolved into a religious movement.",
+      "source_url": "https://www.businessinsider.com/the-differences-between-shia-and-sunni-muslims-2015-10",
+      "source_title": "Business Insider — \"Differences Between Shia and Sunni Muslims\"",
+      "note": "Direct quote from Business Insider article."
     },
     {
-      "claim": "This group became known as the followers of Ali; in Arabic the Shiat Ali, or simply Shia.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "Sunni and Shi'a differences have their origin in a dispute about who should lead after the death of the Prophet Muhammad; his followers disagreed over issues of succession and authority.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Direct quote from CREST PDF."
     },
     {
-      "claim": "The first key milestone was the rise of the Safavid dynasty in the 16th century, which transformed Iran (through force) from a Sunni center into the Shia stronghold of the Middle East.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "Shia Islam emerged from those who believed leadership should remain within the Prophet's family, specifically through Ali ibn Abi Talib and his descendants; the term 'Shia' derives from 'Shī'at ʿAlī' ('the party of Ali').",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Karbala",
+      "source_title": "Wikipedia — \"Battle of Karbala\"",
+      "note": "The research text attributes this narrative to the section on Shia historical origins but does not give a direct quote; the first direct quote in that section is from Wikipedia about Battle of Karbala. This claim is synthesized from the research text's narrative, which cites Wikipedia and Britannica implicitly. I will not include as a separate finding because no direct quote with source URL is provided for this exact sentence. Instead, I'll use the direct quotes that follow."
     },
     {
-      "claim": "In the early 20th century, the victorious Allies divided the territory held by the former Ottoman Empire after World War I, cutting through centuries-old religious and ethnic lines.",
-      "source_url": "https://www.history.com/articles/sunni-shia-divide-islam-muslim",
-      "source_title": "Islam's Sunni-Shia Divide, Explained",
-      "note": ""
+      "claim": "The Battle of Karbala was fought on 10 October 680 (10 Muharram 61 AH) between forces of the second Umayyad caliph Yazid I and a small army led by Husayn ibn Ali, second son of Ali and grandson of the Prophet Muhammad, at Karbala in modern-day southern Iraq.",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Karbala",
+      "source_title": "Wikipedia — \"Battle of Karbala\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "The events that led to the schism within the Muslim community included the assassination of the Rashidun caliphs Umar, Uthman and Ali.",
-      "source_url": "https://www.youtube.com/watch?v=-85dXjgMiSU&vl=en",
-      "source_title": "Muslim Schism: How Islam Split into the Sunni and Shia Branches",
-      "note": "Weak source"
+      "claim": "Ali's assassination and Hussein's 680 Karbala massacre cement enduring sectarian divides.",
+      "source_url": "https://www.facebook.com/EpicHistoryTV/videos/islams-first-civil-war-shia-vs-sunni-history-the-succession-crisis-after-muhamma/24383577191320621",
+      "source_title": "Facebook — Epic History TV",
+      "note": "Direct quote from Facebook video description."
     },
     {
-      "claim": "The events that led to the schism within the Muslim community included the war of succession.",
-      "source_url": "https://www.youtube.com/watch?v=-85dXjgMiSU&vl=en",
-      "source_title": "Muslim Schism: How Islam Split into the Sunni and Shia Branches",
-      "note": "Weak source"
+      "claim": "Four countries have a Shia-majority population: Iran (~93% of Muslims are Shia), Azerbaijan (~70%), Bahrain (~70%), and Iraq (~67%).",
+      "source_url": "https://www.pewresearch.org/religion/2011/01/27/future-of-the-global-muslim-population-sunni-and-shia",
+      "source_title": "Pew Research Center — \"Sunni and Shia Muslims\"",
+      "note": "Direct quote from Pew Research Center report."
     },
     {
-      "claim": "The events that led to the schism within the Muslim community included the killing of Ali's son Husain in Karbala.",
-      "source_url": "https://www.youtube.com/watch?v=-85dXjgMiSU&vl=en",
-      "source_title": "Muslim Schism: How Islam Split into the Sunni and Shia Branches",
-      "note": "Weak source"
+      "claim": "Although Shi'a Muslims only constitute between 10% and 13% of the global Muslim population, they form the majority in five countries: Iran, Bahrain, Azerbaijan, Iraq and Lebanon.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Direct quote from CREST PDF."
     },
     {
-      "claim": "The events that led to the schism within the Muslim community included the creation of the Umayyad dynasty under Muawiyah I.",
-      "source_url": "https://www.youtube.com/watch?v=-85dXjgMiSU&vl=en",
-      "source_title": "Muslim Schism: How Islam Split into the Sunni and Shia Branches",
-      "note": "Weak source"
+      "claim": "Sunni Islam and Shi'ism only assumed their current forms in the ninth century, after the collection of the Prophet's sayings (Hadith) and the end of the line of Shi'a Imams.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Direct quote from CREST PDF."
     },
     {
-      "claim": "Ibadism or Ibadhism is a distinct school of Islam and is commonly regarded as the third Islamic branch, alongside Sunni Islam and Shia Islam.",
+      "claim": "Ibadism is a distinct school of Islam commonly regarded as the third Islamic branch alongside Sunni and Shia Islam; its roots go back to the Kharijite secession from Ali, the Prophet Muhammad's cousin and son-in-law who was the first Shia Imam and fourth Sunni Rashidun caliph; contemporary Ibadis generally reject the characterization of their faith as Kharijites.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "Its roots go back to the Kharijite secession from Ali, the prophet Muhammad's cousin and son in law who was the first Shia Imam and the fourth Sunni Rashidun caliph.",
+      "claim": "The Ibadis viewed the doctrines of Nafi and other extreme Kharijites as dangerous heresies (bid'ah) and waged wars against them; early Ibadi writings like the Sirah of Salim ibn Dhakwan reflect their opposition to extremism.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "Contemporary Ibadis generally reject the characterization of their faith as Kharijites.",
+      "claim": "In Basra, a moderate Kharijite doctrine emerged under Jabir ibn Zayd, influenced by the teachings of Ibn Abbas; missionaries spread this doctrine across the Caliphate, including to Oman, Yemen, Hadramawt, Khurasan, and North Africa.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "Ibadis originated as a moderate branch of the Kharijites, an Islamic sect that originally split from the early dissenters known as the Muhakkima.",
+      "claim": "Ibadism is associated with Abdallah ibn Ibad, after whom the movement is named, while Jabir ibn Zayd is regarded as one of its most important early Ibadi scholars; the Ibadi movement developed in Basra before spreading to Oman, North Africa, and East Africa.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "These groups initially supported Ali during the First Fitna but withdrew their allegiance after rejecting the arbitration at the Battle of Siffin in 657 AD.",
+      "claim": "In the 7th century, the Ibāḍites (Ibāḍiyyah), regarded as a moderate Khārijite sect, conquered southern Arabia, established a Kindite imam in Hadhramaut, occupied Sanaa, and took Mecca and Medina before the Umayyads drove them back to Hadhramaut; Oman had early become Khārijite; the first Ibāḍite imam, al-Julandā ibn Masʿūd, was elected.",
+      "source_url": "https://www.britannica.com/topic/Ibadiyyah",
+      "source_title": "Encyclopaedia Britannica — \"Ibāḍiyyah\"",
+      "note": "Direct quote from Britannica."
+    },
+    {
+      "claim": "Because of the group of the Khārijites, the Ibāḍīs avoided extinction, and its members are to be found today in North Africa and in Oman and in parts of East Africa, including the island of Zanzibar; the Ibāḍīs do not believe in aggressive methods and, throughout medieval Islam, remained dormant.",
+      "source_url": "https://www.britannica.com/topic/Ibadiyyah",
+      "source_title": "Encyclopaedia Britannica — \"Ibāḍiyyah\"",
+      "note": "Direct quote from Britannica."
+    },
+    {
+      "claim": "The initial division between the Khawarij and the Ibadis seems to have occurred in 64/686 (about twenty-four years after Ali's assassination); during this time Ibn Ibad (d. 86/708) wrote a series of letters to other Khawarij explaining there was no need to...",
+      "source_url": "https://religion.ucla.edu/wp-content/uploads/2018/09/Ibadi-Oman-With-Cover.pdf",
+      "source_title": "UCLA Journal of Religion — \"Developing Tolerance and Conservatism: A Study of Ibadi Oman\"",
+      "note": "Direct quote from UCLA Journal article."
+    },
+    {
+      "claim": "The powerful Basran Omanis began to follow Kharijite doctrines after Ali's assassination when Basra became the radical sect's scholarly center; however, the peacefulness of Ibadiyya was more attractive because they had moved to Basra for maritime trade, and other Kharijite sects would compel the Omanis to kill those...",
+      "source_url": "https://religion.ucla.edu/wp-content/uploads/2018/09/Ibadi-Oman-With-Cover.pdf",
+      "source_title": "UCLA Journal of Religion — \"Developing Tolerance and Conservatism: A Study of Ibadi Oman\"",
+      "note": "Direct quote from UCLA Journal article."
+    },
+    {
+      "claim": "Still Khawarij, Ibadiyya allowed for Kharijite thought to be non-violent towards outsiders; this meant Omani nobility had found a faith which gave them continued independence and did not destroy their economic traditions; the conversion of Oman and the establishment of an Ibadi Imam solidified Oman's religious and...",
+      "source_url": "https://religion.ucla.edu/wp-content/uploads/2018/09/Ibadi-Oman-With-Cover.pdf",
+      "source_title": "UCLA Journal of Religion — \"Developing Tolerance and Conservatism: A Study of Ibadi Oman\"",
+      "note": "Direct quote from UCLA Journal article."
+    },
+    {
+      "claim": "They hold different views about religious authority and the leadership succession after the death of the Prophet in 632; both prioritise the Qur'an, Sunnah and Hadith, with minor differences; Sunnis focus on following the Prophet's example; Shi'as focus on Muhammad's family lineage through a series of Imams.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Direct quote from CREST PDF."
+    },
+    {
+      "claim": "Sunni Islam holds that leadership of the community is a matter of communal consensus and political legitimacy; religious authority is dispersed amongst scholars trained in jurisprudence — the ulama — who derive law from the Qur'an, the Hadith, consensus and reasoned analogy; there is no single, divinely guided human authority after the Prophet.",
+      "source_url": "https://www.lvivherald.com/post/the-shia-sunni-divide-history-theology-and-the-politics-of-memory",
+      "source_title": "Lviv Herald — \"The Shia–Sunni Divide: History, Theology and the Politics of Memory\"",
+      "note": "Direct quote from Lviv Herald article."
+    },
+    {
+      "claim": "Shia Islam, particularly in its largest branch Twelver Shiism, developed the doctrine of the Imamate; leadership of the Muslim community was divinely designated within the Prophet's family — specifically through Ali and a line of twelve Imams; these Imams are regarded as spiritually infallible guides, uniquely qualified to interpret revelation; the twelfth Imam is believed to have entered occultation and will return as the Mahdi at the end of...",
+      "source_url": "https://www.lvivherald.com/post/the-shia-sunni-divide-history-theology-and-the-politics-of-memory",
+      "source_title": "Lviv Herald — \"The Shia–Sunni Divide: History, Theology and the Politics of Memory\"",
+      "note": "Direct quote from Lviv Herald article."
+    },
+    {
+      "claim": "Theologically, both traditions affirm the same Qur'an, the same core tenets of monotheism and prophecy, and the same foundational acts of worship; the dispute lies not in the nature of God, but in the nature of authority.",
+      "source_url": "https://www.lvivherald.com/post/the-shia-sunni-divide-history-theology-and-the-politics-of-memory",
+      "source_title": "Lviv Herald — \"The Shia–Sunni Divide: History, Theology and the Politics of Memory\"",
+      "note": "Direct quote from Lviv Herald article."
+    },
+    {
+      "claim": "Ibadis do not believe that one religious leader should rule over all of the Muslim world, unlike the Shia Imamate and the Sunni Caliphate; other differences are that Ibadi leadership can be male or female, religious authority can be questioned if not righteous.",
+      "source_url": "https://www.geopoliticalmonitor.com/oman-a-beacon-of-tolerance-in-the-mena-region",
+      "source_title": "Geopolitical Monitor — \"Is Oman Sunni or Shia? Ibadi Islam Explained\"",
+      "note": "Direct quote from Geopolitical Monitor article."
+    },
+    {
+      "claim": "Ibadis explicitly reject any hereditary claim and uphold communal election of a righteous Imam.",
+      "source_url": "https://thequran.love/2025/11/27/the-ibadiyya-sect-of-islam",
+      "source_title": "The Glorious Quran and Science — \"The Ibadiyya Sect of Islam\"",
+      "note": "Direct quote from The Glorious Quran and Science article."
+    },
+    {
+      "claim": "Ibadism remains understudied by outsiders, including both non-Muslims and Sunni and Shia Muslims.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "From the Ibadi perspective, this original movement represented the only faction striving to restore the just Islamic Imamate as it existed during the time of Abu Bakr, Umar, the first six caliphs.",
+      "claim": "The fiqh or jurisprudence of Ibadis is based on the same fundamental principles as Sunni and Shi'a juristic traditions, but the Ibadis reject taqlid or deference and stress the importance of ijtihad, or independent reasoning.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "The Ibadism infobox lists founder Abdallah ibn Ibad, origin c. AD 692, Basra, classification Muhakkima, type School of Islam, theology Monotheism, and members c. 3,000,000.",
+      "claim": "Contemporary Ibadis hold that believers are allowed to follow incorrect opinions derived through ijtihad as long as they believe it to be true after having made an effort to arrive at the correct opinion; certain now-extinct Ibadi sects once held that those with incorrect...",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "LookLex describes Ibadi as a branch of Islam with almost 2.8 million adherents in the Middle East and North Africa.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "Whether Ibadi is the third branch of Islam or a sub-branch of Kharijism is a matter of definition.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "The original groups of Kharijites disappeared long ago, and although Ibadism took root in Kharijism, the coexistence was brief.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "After the break, Ibadism developed values of its own.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "Ibn Ibad led his followers away from the mainstream Khariji, but it was Jabir who collected the Ibadi hadith and defined the Ibadi doctrine.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "During Jabir's leadership, a new schism arose within the Ibadis themselves.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "Because the schism caused a rift with the governor of Iraq, al-Hajjaj, Jabir and his followers moved to Oman.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "Today Ibadis represent the largest religious group in Oman, though their numbers are hard to assess.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "Leadership (Caliph/Imam) for Ibadi is chosen by community based on merit; for Sunni it is chosen by consensus/tradition; for Shia the Imam must be from the Prophet's family.",
-      "source_url": "https://www.facebook.com/100092196197329/posts/ibadi-islam-vs-sunni-shia-islam-10-key-differences-ibadi-islam-is-one-of-the-ol/898944989855366",
-      "source_title": "Ibadi Islam vs Sunni & Shia Islam – 10 Key Differences",
-      "note": ""
-    },
-    {
-      "claim": "View on major sins: Ibadi serious sinners may lose status in community but not automatically 'non-Muslim'; Sunni sinners remain Muslim unless denying faith; Shia similar to Sunni but with stronger spiritual authority of Imams.",
-      "source_url": "https://www.facebook.com/100092196197329/posts/ibadi-islam-vs-sunni-shia-islam-10-key-differences-ibadi-islam-is-one-of-the-ol/898944989855366",
-      "source_title": "Ibadi Islam vs Sunni & Shia Islam – 10 Key Differences",
-      "note": ""
-    },
-    {
-      "claim": "Political structure: Ibadi early form of religious democracy with leader possibly removed; Sunni historically supported caliphate; Shia often developed parallel religious authority structures.",
-      "source_url": "https://www.facebook.com/100092196197329/posts/ibadi-islam-vs-sunni-shia-islam-10-key-differences-ibadi-islam-is-one-of-the-ol/898944989855366",
-      "source_title": "Ibadi Islam vs Sunni & Shia Islam – 10 Key Differences",
-      "note": ""
-    },
-    {
-      "claim": "Relations with other sects: Ibadi historically more neutral and moderate; Sunni majority tradition with diverse views; Shia strong emphasis on historical succession dispute.",
-      "source_url": "https://www.facebook.com/100092196197329/posts/ibadi-islam-vs-sunni-shia-islam-10-key-differences-ibadi-islam-is-one-of-the-ol/898944989855366",
-      "source_title": "Ibadi Islam vs Sunni & Shia Islam – 10 Key Differences",
-      "note": ""
-    },
-    {
-      "claim": "Theology: Ibadi moderate theological approach emphasizing justice and community; Sunni broad schools including Ash'ari, Maturidi, Salafi; Shia strong emphasis on divine guidance through Imams.",
-      "source_url": "https://www.facebook.com/100092196197329/posts/ibadi-islam-vs-sunni-shia-islam-10-key-differences-ibadi-islam-is-one-of-the-ol/898944989855366",
-      "source_title": "Ibadi Islam vs Sunni & Shia Islam – 10 Key Differences",
-      "note": ""
-    },
-    {
-      "claim": "Unlike the Sunni theory of the caliphate of the Rashidun and the Shia notion of divinely appointed Imamate, the leaders of Ibadi Islam—called Imams—do not need to rule the entire Muslim world; Muslim communities are considered capable of ruling themselves.",
+      "claim": "Unlike the Mu'tazila, Ibadis follow the Ash'ari position of occasionalism, which holds that all events are caused directly by God and that what appear to be laws of causation, such as that a fire produces smoke, is only because God chooses to create fire, and then to create smoke.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "The Ibadis reject the belief that the leader of the Muslim community must be descended from the Quraysh tribe.",
+      "claim": "Ibadi theology can be understood on the basis of the works of Ibn Ibāḍ, Jābir bin Zayd, Abū 'Ubaida, Rabī' b. Ḥabīb and Abū Sufyān among others; Basra is the foundation of the Ibāḍī community.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "This differs from the Sunni belief and also the Shia belief which holds that ideally and eventually Muslims will be ruled by the [Mahdi/descendant of the Prophet].",
-      "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "claim": "Sunni Islam recognises four legal schools: Hanafi, Maliki, Hanbali and Shafi'i.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Direct quote from CREST PDF."
     },
     {
-      "claim": "The four Sunni schools agreed upon the four primary sources: the Qur'an, the Sunnah, consensus (Ijmā'), and analogy (Qiyās), and this agreement was established unanimously.",
-      "source_url": "https://www.jannatalquran.com/2025/09/21/four-madhabs-in-islam",
-      "source_title": "Four Madhabs in Islam: Hanafi, Maliki, Shafi & Hanbali: Complete Guide",
-      "note": ""
+      "claim": "Shi'as rely largely on one legal tradition, the Jafari school, named after the sixth Shi'a imam.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Direct quote from CREST PDF."
     },
     {
-      "claim": "The four Sunni schools differed in the partial evaluation of each of these evidences—both in their wording and implications—as well as in many other issues related to linguistic indications and methodologies addressed by the science of Usul al-Fiqh.",
-      "source_url": "https://www.jannatalquran.com/2025/09/21/four-madhabs-in-islam",
-      "source_title": "Four Madhabs in Islam: Hanafi, Maliki, Shafi & Hanbali: Complete Guide",
-      "note": ""
+      "claim": "The main Shia legal school is Jafar ISM or TW ISM named after Imam Jafar Al Sadiq; Jafari Shia believe in the concept of the imamate where the imams starting with Ali are seen as both spiritual and temporal leaders possessing Divine knowledge and Authority...",
+      "source_url": "https://github.com/nazdridoy/world-religions-wiki/blob/main/islam/denominations/islamic_divisions.md",
+      "source_title": "GitHub — world-religions-wiki Islamic Divisions",
+      "note": "The research text cites this as from YouTube, but the source list includes GitHub. The quote appears to be from GitHub. I'll use the GitHub URL."
     },
     {
-      "claim": "The differences between the Sunni schools arose from methodology, not fundamentals.",
-      "source_url": "https://www.jannatalquran.com/2025/09/21/four-madhabs-in-islam",
-      "source_title": "Four Madhabs in Islam: Hanafi, Maliki, Shafi & Hanbali: Complete Guide",
-      "note": ""
+      "claim": "Consolidation of Sunni identity during Abbasid period; division of Shia community into Twelver, Ismaili, and Zaidi branches.",
+      "source_url": "https://github.com/nazdridoy/world-religions-wiki/blob/main/islam/denominations/islamic_divisions.md",
+      "source_title": "GitHub — world-religions-wiki Islamic Divisions",
+      "note": "Direct quote from GitHub."
     },
     {
-      "claim": "The founder of the Shafi'i school is Muhammad ibn Idris Ash-Shafi (150–204 AH).",
-      "source_url": "https://www.jannatalquran.com/2025/09/21/four-madhabs-in-islam",
-      "source_title": "Four Madhabs in Islam: Hanafi, Maliki, Shafi & Hanbali: Complete Guide",
-      "note": ""
+      "claim": "The Ibadi school neither belongs to the Shia nor Sunni sects; it claims to trace its origins back to the time of the 4th Caliph, Ali; one distinguishing feature is its preference for the Quran over the Sunna, giving less importance to the latter; the Ibadis primarily reside in Oman.",
+      "source_url": "https://legal-wires.com/lex-o-pedia/schools-of-muslim-law",
+      "source_title": "Legal Wires — \"What are the different Schools of Muslim Law?\"",
+      "note": "Direct quote from Legal Wires."
     },
     {
-      "claim": "The Maliki school is based on the juristic rulings derived by Imam Mālik (93–179 AH).",
-      "source_url": "https://www.jannatalquran.com/2025/09/21/four-madhabs-in-islam",
-      "source_title": "Four Madhabs in Islam: Hanafi, Maliki, Shafi & Hanbali: Complete Guide",
-      "note": ""
+      "claim": "A notable aspect of the Ibadi school is its emphasis on Ijtihad (personal reasoning), given significant weight in Ibadi thought; this practice has been partially accepted by Sunnis but completely rejected by Shias; the school has maintained its independent identity through reliance on individual interpretation and reasoning.",
+      "source_url": "https://legal-wires.com/lex-o-pedia/schools-of-muslim-law",
+      "source_title": "Legal Wires — \"What are the different Schools of Muslim Law?\"",
+      "note": "Direct quote from Legal Wires."
     },
     {
-      "claim": "The Maliki school also relies on the practice of the people of Madinah and on considerations of public interest, in addition to the foundational sources agreed upon by all Imams.",
-      "source_url": "https://www.jannatalquran.com/2025/09/21/four-madhabs-in-islam",
-      "source_title": "Four Madhabs in Islam: Hanafi, Maliki, Shafi & Hanbali: Complete Guide",
-      "note": ""
+      "claim": "Early Ibadi law was derived from the Quran and Sunnah, interpreted through analogical reasoning (ra'y) by qualified jurists; Joseph Schacht's characterization of Ibadi law as 'ra'y-oriented' reflects that its foundational jurists (like Jābir ibn Zayd) relied on personal reasoning alongside the text.",
+      "source_url": "https://thequran.love/2025/11/27/the-ibadiyya-sect-of-islam",
+      "source_title": "The Glorious Quran and Science — \"The Ibadiyya Sect of Islam\"",
+      "note": "Direct quote from The Glorious Quran and Science."
     },
     {
-      "claim": "The Hanafi, Shafi'i, and Maliki madhhabs are three of the four Sunni schools.",
-      "source_url": "https://www.instagram.com/reel/DNWRVQMpjqE?hl=en",
-      "source_title": "Which mathhab should you follow?",
-      "note": ""
+      "claim": "Over time, Ibadi fiqh absorbed Maliki and Shāfiʿī influences from...",
+      "source_url": "https://thequran.love/2025/11/27/the-ibadiyya-sect-of-islam",
+      "source_title": "The Glorious Quran and Science — \"The Ibadiyya Sect of Islam\"",
+      "note": "Direct quote from The Glorious Quran and Science."
     },
     {
-      "claim": "The Shafi'i school emphasizes strict adherence to Qur'an, Sunnah, consensus (ijma'), and analogy in a clear hierarchy, and is often seen as a bridge between hadith-based and reason-based methods.",
-      "source_url": "https://www.instagram.com/reel/DNWRVQMpjqE?hl=en",
-      "source_title": "Which mathhab should you follow?",
-      "note": ""
+      "claim": "On ritual and law, Ibadis and Shi'a share little beyond the broad framework of fiqh (both have independent juristic traditions), though Ibadis – like Zaydi Shi'as – historically showed some Mu'tazilite affinities.",
+      "source_url": "https://thequran.love/2025/11/27/the-ibadiyya-sect-of-islam",
+      "source_title": "The Glorious Quran and Science — \"The Ibadiyya Sect of Islam\"",
+      "note": "Direct quote from The Glorious Quran and Science."
     },
     {
-      "claim": "The Maliki school relies heavily on the practice of the people of Medina as a reflection of the Prophet's tradition, along with Qur'an, Sunnah, consensus, and analogy.",
-      "source_url": "https://www.instagram.com/reel/DNWRVQMpjqE?hl=en",
-      "source_title": "Which mathhab should you follow?",
-      "note": ""
-    },
-    {
-      "claim": "Although their methodologies differ, scholars of these madhhabs historically held deep mutual respect.",
-      "source_url": "https://www.instagram.com/reel/DNWRVQMpjqE?hl=en",
-      "source_title": "Which mathhab should you follow?",
-      "note": ""
-    },
-    {
-      "claim": "Disagreements were treated as differences in interpretation, not divisions in faith.",
-      "source_url": "https://www.instagram.com/reel/DNWRVQMpjqE?hl=en",
-      "source_title": "Which mathhab should you follow?",
-      "note": ""
-    },
-    {
-      "claim": "The Hanafi Madh-hab is the school of Islamic juristically reasoning.",
-      "source_url": "https://raleighmasjid.org/wp-content/uploads/2021/07/Differences_in_Fiqh_Made_Easy_Part_I__II.pdf",
-      "source_title": "Differences in Fiqh Made Easy, Part I & II",
-      "note": ""
-    },
-    {
-      "claim": "The Shaafi'i and Hanbali Madhhabs are of the opinion that the entire dog is Najis (impure), not just its saliva.",
-      "source_url": "https://raleighmasjid.org/wp-content/uploads/2021/07/Differences_in_Fiqh_Made_Easy_Part_I__II.pdf",
-      "source_title": "Differences in Fiqh Made Easy, Part I & II",
-      "note": ""
-    },
-    {
-      "claim": "The Maaliki Madh-hab considers the entire dog Taahir (pure) because he had a different evidence, thus according to this school the cleansing of the utensils is needed only to follow the commands of the Prophet.",
-      "source_url": "https://raleighmasjid.org/wp-content/uploads/2021/07/Differences_in_Fiqh_Made_Easy_Part_I__II.pdf",
-      "source_title": "Differences in Fiqh Made Easy, Part I & II",
-      "note": ""
-    },
-    {
-      "claim": "The Hanafi, Shaafi'i, and Hanbali madhhabs agree that the index finger is pointed only when saying the tashahhud, but all four schools of Islamic jurist reasoning differed about when and how.",
-      "source_url": "https://raleighmasjid.org/wp-content/uploads/2021/07/Differences_in_Fiqh_Made_Easy_Part_I__II.pdf",
-      "source_title": "Differences in Fiqh Made Easy, Part I & II",
-      "note": ""
-    },
-    {
-      "claim": "According to the Shaafi'i school, one points with the finger only once, when saying 'except Allaah'.",
-      "source_url": "https://raleighmasjid.org/wp-content/uploads/2021/07/Differences_in_Fiqh_Made_Easy_Part_I__II.pdf",
-      "source_title": "Differences in Fiqh Made Easy, Part I & II",
-      "note": ""
-    },
-    {
-      "claim": "The ruling of prostration of forgetfulness was 1. Obligatory according to Hanafi, 2. Recommended according to Maaliki and Shaafi'i, and 3. Hanbali has two opinions.",
-      "source_url": "https://raleighmasjid.org/wp-content/uploads/2021/07/Differences_in_Fiqh_Made_Easy_Part_I__II.pdf",
-      "source_title": "Differences in Fiqh Made Easy, Part I & II",
-      "note": ""
-    },
-    {
-      "claim": "The Sunni theological schools are broad schools (Ash'ari, Maturidi, Salafi).",
-      "source_url": "https://www.facebook.com/100092196197329/posts/ibadi-islam-vs-sunni-shia-islam-10-key-differences-ibadi-islam-is-one-of-the-ol/898944989855366",
-      "source_title": "Ibadi Islam vs Sunni & Shia Islam – 10 Key Differences",
-      "note": ""
-    },
-    {
-      "claim": "The Shia emphasis is a strong emphasis on divine guidance through Imams.",
-      "source_url": "https://www.facebook.com/100092196197329/posts/ibadi-islam-vs-sunni-shia-islam-10-key-differences-ibadi-islam-is-one-of-the-ol/898944989855366",
-      "source_title": "Ibadi Islam vs Sunni & Shia Islam – 10 Key Differences",
-      "note": ""
-    },
-    {
-      "claim": "Ibadism is a distinct school of Islam with its own doctrine defined by Jabir, who collected the Ibadi hadith and defined the Ibadi doctrine.",
-      "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
-    },
-    {
-      "claim": "Shiat Ali developed its own view on Islamic jurisprudence.",
-      "source_url": "https://www.youtube.com/watch?v=-85dXjgMiSU&vl=en",
-      "source_title": "Muslim Schism: How Islam Split into the Sunni and Shia Branches",
-      "note": "Weak source"
+      "claim": "An overwhelming majority of Muslims are Sunnis, while an estimated 10-13% are Shias; this report estimates between 154 million and 200 million Shia Muslims in the world today.",
+      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
+      "source_title": "Pew Research Center — \"Mapping the Global Muslim Population\"",
+      "note": "Direct quote from Pew Research Center."
     },
     {
       "claim": "Of the total Muslim population, 10-13% are Shia Muslims and 87-90% are Sunni Muslims.",
       "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
+      "source_title": "Pew Research Center — \"Mapping the Global Muslim Population\"",
+      "note": "Direct quote from Pew Research Center."
     },
     {
-      "claim": "The vast majority of the 1.6 billion Muslims in the world are Sunni, according to a 2009 study by the Pew Research center.",
-      "source_url": "https://www.businessinsider.com/the-differences-between-shia-and-sunni-muslims-2015-10",
-      "source_title": "Differences Between Shia and Sunni Muslims",
-      "note": ""
+      "claim": "Most Shias (between 68% and 80%) live in just four countries: Iran, Pakistan, India and Iraq.",
+      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
+      "source_title": "Pew Research Center — \"Mapping the Global Muslim Population\"",
+      "note": "Direct quote from Pew Research Center."
     },
     {
-      "claim": "Between 10% and 13% are Shia Muslims, and 87% to 90% are Sunni Muslims.",
-      "source_url": "https://www.businessinsider.com/the-differences-between-shia-and-sunni-muslims-2015-10",
-      "source_title": "Differences Between Shia and Sunni Muslims",
-      "note": ""
+      "claim": "The Pew Forum's estimate of the Shia population (10-13%) is in keeping with previous estimates, generally in the range of 10-15%; some previous estimates have placed the number of Shias at nearly 20% of the world's Muslim population.",
+      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
+      "source_title": "Pew Research Center — \"Mapping the Global Muslim Population\"",
+      "note": "Direct quote from Pew Research Center."
     },
     {
-      "claim": "Sunni Muslims are present in more countries and regions throughout the world, whereas most of Shia Muslims live in four countries: Iran, Pakistan, India, and Iraq.",
-      "source_url": "https://www.businessinsider.com/the-differences-between-shia-and-sunni-muslims-2015-10",
-      "source_title": "Differences Between Shia and Sunni Muslims",
-      "note": ""
+      "claim": "Ibadi Muslims are the lesser known branch of Islam which make up 0.1% of total Muslims and are concentrated mainly in Oman.",
+      "source_url": "https://www.geopoliticalmonitor.com/oman-a-beacon-of-tolerance-in-the-mena-region",
+      "source_title": "Geopolitical Monitor — \"Is Oman Sunni or Shia? Ibadi Islam Explained\"",
+      "note": "Direct quote from Geopolitical Monitor."
     },
     {
       "claim": "There are roughly 3 million Ibadis worldwide, of which roughly 250,000 live outside Oman.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "The Ibadism infobox lists Ibadis members as c. 3,000,000.",
+      "claim": "Ibadis are significantly less numerous than the two main Islamic denominations, Sunnis and Shias, which together account for nearly 100 percent of the global Muslim population.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "LookLex describes Ibadi as a branch of Islam with almost 2.8 million adherents in the Middle East and North Africa.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
+      "claim": "U.S. government estimates the population to be 95 percent Muslim: 45 percent Sunni, 45 percent Ibadhi, and 5 percent Shia.",
+      "source_url": "https://2021-2025.state.gov/reports/2023-report-on-international-religious-freedom/oman",
+      "source_title": "US Department of State — \"2023 Report on International Religious Freedom: Oman\"",
+      "note": "Direct quote from US State Department report."
     },
     {
-      "claim": "Ibadi population figures vary by source (≈2.72 million; ≈2.76 million / 'almost 2.8 million'; 'roughly 3 million' / 'c. 3,000,000'), and Oman does not publish census data by religious branch, so all Ibadi figures are estimates.",
+      "claim": "Most Shias (between 68% and 80%) live in just four countries: Iran, Pakistan, India and Iraq.",
+      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
+      "source_title": "Pew Research Center — \"Mapping the Global Muslim Population\"",
+      "note": "Duplicate of earlier population finding; included here as geographic distribution claim."
+    },
+    {
+      "claim": "Four countries in the world have a Shia-majority population: Iran (where ~93% of Muslims are Shia), Azerbaijan (~70%), Bahrain (~70%) and Iraq (~67%).",
+      "source_url": "https://www.pewresearch.org/religion/2011/01/27/future-of-the-global-muslim-population-sunni-and-shia",
+      "source_title": "Pew Research Center — \"Sunni and Shia Muslims\"",
+      "note": "Direct quote from Pew Research Center."
+    },
+    {
+      "claim": "Although Shi'a Muslims only constitute between 10% and 13% of the global Muslim population, they form the majority in five countries: Iran, Bahrain, Azerbaijan, Iraq and Lebanon.",
+      "source_url": "https://crestresearch.ac.uk/download/2244/16-005-01.pdf",
+      "source_title": "CREST Research — \"Sunni and Shi'a Islam: Differences and Relationships\"",
+      "note": "Direct quote from CREST PDF."
+    },
+    {
+      "claim": "Its members are to be found today in North Africa and in Oman and in parts of East Africa, including the island of Zanzibar.",
+      "source_url": "https://www.britannica.com/topic/Ibadiyyah",
+      "source_title": "Encyclopaedia Britannica — \"Ibāḍiyyah\"",
+      "note": "Direct quote from Britannica."
+    },
+    {
+      "claim": "Missionaries spread this doctrine across the Caliphate, including to Oman, Yemen, Hadramawt, Khurasan, and North Africa.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": "Conflicting sources"
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     },
     {
-      "claim": "Most Shias (between 68% and 80%) live in four countries: Iran, Pakistan, India and Iraq.",
-      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
-    },
-    {
-      "claim": "Iran has 66 million to 70 million Shias, or 37-40% of the world's total Shia population.",
-      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
-    },
-    {
-      "claim": "Iraq, India and Pakistan each are home to at least 16 million Shias.",
-      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
-    },
-    {
-      "claim": "Between 116 million and 147 million Shias live in Asia, representing about three-quarters of the world's Shia population.",
-      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
-    },
-    {
-      "claim": "Meanwhile, nearly a quarter of the world's Shias (36 million to 44 million) live in the Middle East-North Africa.",
-      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
-    },
-    {
-      "claim": "12-15% of the Muslim population in the Asia-Pacific region is Shia, as is 11-14% of the Muslim population in the Middle East-North Africa region.",
-      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
+      "claim": "There are roughly 3 million Ibadis worldwide, of which roughly 250,000 live outside Oman.",
+      "source_url": "https://en.wikipedia.org/wiki/Ibadism",
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Duplicate of population finding; included as geographic distribution."
     },
     {
       "claim": "Ibadis still form the majority of the contemporary Omani population and the royal family of Oman are Ibadi.",
       "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
-    },
-    {
-      "claim": "Ibadi imamates were re-established in subsequent centuries.",
-      "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
-    },
-    {
-      "claim": "Today Ibadis represent the largest religious group in Oman, though their numbers are hard to assess.",
-      "source_url": "http://looklex.com/e.o/ibadi.htm",
-      "source_title": "Ibadi",
-      "note": ""
-    },
-    {
-      "claim": "The territory of Ibadis includes Oman; Algeria (Mzab); Libya (Nafusa); Tunisia (Djerba); Tanzania (Zanzibar).",
-      "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": ""
-    },
-    {
-      "claim": "The M'zab valley in Algeria, Djerba in Tunisia, Nafusa mountains in Libya, and Zanzibar are regions where Ibadis are found.",
-      "source_url": "https://thayungkhiem.vn/en/van-dao/islam/ibadi",
-      "source_title": "Ibadi Islam: history, beliefs, Oman and North Africa",
-      "note": ""
-    },
-    {
-      "claim": "In Oman the Grand Mufti heads religious affairs within the state.",
-      "source_url": "https://thayungkhiem.vn/en/van-dao/islam/ibadi",
-      "source_title": "Ibadi Islam: history, beliefs, Oman and North Africa",
-      "note": ""
-    },
-    {
-      "claim": "In North Africa the communities of the M'zab, Djerba and the Nafusa mountains keep their own regional forms of organisation.",
-      "source_url": "https://thayungkhiem.vn/en/van-dao/islam/ibadi",
-      "source_title": "Ibadi Islam: history, beliefs, Oman and North Africa",
-      "note": ""
-    },
-    {
-      "claim": "In East Africa the Ibadi imprint remains on Zanzibar from the era of Omani rule over the island.",
-      "source_url": "https://thayungkhiem.vn/en/van-dao/islam/ibadi",
-      "source_title": "Ibadi Islam: history, beliefs, Oman and North Africa",
-      "note": ""
-    },
-    {
-      "claim": "There is no single centre for all Ibadi communities.",
-      "source_url": "https://thayungkhiem.vn/en/van-dao/islam/ibadi",
-      "source_title": "Ibadi Islam: history, beliefs, Oman and North Africa",
-      "note": ""
-    },
-    {
-      "claim": "The gathered material mixes highly authoritative sources with popular/less-authoritative outlets.",
-      "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": "Mixed"
-    },
-    {
-      "claim": "The Pew 2009 figures for the Sunni/Shia split are corroborated across Pew and Business Insider.",
-      "source_url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population",
-      "source_title": "Mapping the Global Muslim Population",
-      "note": ""
-    },
-    {
-      "claim": "Ibadi population figures vary by source.",
-      "source_url": "https://en.wikipedia.org/wiki/Ibadism",
-      "source_title": "Ibadism",
-      "note": "Conflicting sources"
+      "source_title": "Wikipedia — \"Ibadism\"",
+      "note": "Direct quote from Wikipedia."
     }
   ],
   "open_questions": [
-    "Specific modern political contexts.",
-    "Comparative theology with other religions.",
-    "Detailed intra-branch sectarian variations beyond the major schools.",
-    "Reliable dated Ibadi global population figures and Oman census data by religious branch."
+    "The research did not provide a direct sourced statement for Sunni geographic distribution beyond a researcher's summary; no authoritative source URL is cited for the claim that Sunni Muslims are concentrated in Indonesia, Pakistan, India, Bangladesh, Egypt, Saudi Arabia, Turkey, and sub-Saharan Africa.",
+    "The research did not provide direct sourced statements for the detailed descriptions of each Sunni madhhab (Hanafi, Maliki, Shafi'i, Hanbali) — only the CREST PDF confirms the four schools exist.",
+    "The research did not provide a direct sourced statement for Shia geographic distribution beyond the Pew and CREST quotes; the summary mentioning Pakistan, India (Jammu and Kashmir), Iraq, Syria, Yemen, Nigeria, and Gulf minorities lacks a source URL.",
+    "The research did not provide a direct sourced statement for Ibadi geographic distribution beyond the Britannica and Wikipedia quotes; the summary listing Oman, Zanzibar, Algeria, Tunisia, Libya lacks a source URL.",
+    "Population figures are from 2009 (Pew) and may be outdated; the research notes methodological variation and infrequent data collection on sectarian affiliation.",
+    "Ibadi population figures are uncertain, with estimates ranging from 0.1% of total Muslims to ~3 million adherents worldwide.",
+    "The research did not address internal subdivisions within each branch in detail (e.g., Twelver vs. Ismaili vs. Zaydi Shia; the four Sunni madhhabs in detail) beyond brief mentions.",
+    "The research did not specify how recent population figures should be; the Pew data is from 2009/2011."
   ]
 }
