@@ -1,0 +1,91 @@
+import asyncio, json, os
+
+from a2a.helpers import (
+    get_message_text,
+    new_task_from_user_message,
+    new_text_message,
+    new_text_part,
+)
+from a2a.server.agent_execution import AgentExecutor, RequestContext
+from a2a.server.events import EventQueue
+from a2a.server.tasks import TaskUpdater
+from a2a.types import Role, TaskState
+
+
+class ClarificationNeeded(Exception):
+    """The agent needs more detail from the user before it can research.
+
+    Lives here (not in research_service) so the executor can catch it without
+    importing the heavy research code, which keeps A2A_DRY_RUN=1 lightweight.
+    """
+
+
+def build_brief(context: RequestContext) -> str:
+    """Combine earlier user messages on this task with the current one.
+
+    When the task was paused for clarification, the user's reply arrives as a new
+    message on the same task. Joining it with the original request means nobody
+    has to retype the question.
+    """
+    texts: list[str] = []
+    task = context.current_task
+    if task and task.history:
+        for m in task.history:
+            if m.role == Role.ROLE_USER:
+                t = get_message_text(m)
+                if t and t not in texts:
+                    texts.append(t)
+    current = get_message_text(context.message)
+    if current and current not in texts:
+        texts.append(current)
+    return "\n\n".join(texts)
+
+
+class ResearcherExecutor(AgentExecutor):
+
+    async def execute(self, context: RequestContext, event_queue: EventQueue) -> None:
+        task = context.current_task
+        if not task:
+            task = new_task_from_user_message(context.message)
+            await event_queue.enqueue_event(task)
+
+        updater = TaskUpdater(event_queue=event_queue,
+                              task_id=task.id, context_id=task.context_id)
+
+        await updater.update_status(
+            state=TaskState.TASK_STATE_WORKING,
+            message=new_text_message("Researching..."),
+        )
+
+        brief = build_brief(context)
+
+        try:
+            if os.getenv("A2A_DRY_RUN") == "1":
+                data = {"objective": brief, "findings": [], "open_questions": ["dry run"]}
+            else:
+                from research_service import run_research
+                data = await asyncio.to_thread(run_research, brief)
+
+            await updater.add_artifact(
+                parts=[new_text_part(text=json.dumps(data, ensure_ascii=False),
+                                     media_type="application/json")],
+                name="research_output",
+            )
+            await updater.update_status(
+                state=TaskState.TASK_STATE_COMPLETED,
+                message=new_text_message("Done"),
+            )
+        except ClarificationNeeded as e:
+            # Pause instead of failing: the caller answers on the same task id.
+            await updater.update_status(
+                state=TaskState.TASK_STATE_INPUT_REQUIRED,
+                message=new_text_message(str(e)),
+            )
+        except Exception as e:
+            await updater.update_status(
+                state=TaskState.TASK_STATE_FAILED,
+                message=new_text_message(f"Research failed: {e}"),
+            )
+
+    async def cancel(self, context: RequestContext, event_queue: EventQueue) -> None:
+        raise NotImplementedError("Cancel is not supported yet")

@@ -5,7 +5,7 @@ No multi-agent supervisor, no agent-to-agent handoff, no AHP.
 
 Needs alongside it: prompt.py, state_research.py, utils.py (your existing files).
 """
-
+import re
 import os
 import operator
 from typing import Optional
@@ -31,12 +31,14 @@ from prompt import (
     compress_research_system_prompt,
     compress_research_human_message,
     final_report_generation_prompt,
+    STRUCTURE_PROMPT,
+
 )
 
 # ===== CONFIGURATION =====
 load_dotenv()
 
-MAX_TOOL_ITERATIONS = 10  # search/think rounds before the researcher is forced to answer
+MAX_TOOL_ITERATIONS = 4  # search/think rounds before the researcher is forced to answer
 
 
 def make_model(**kwargs):
@@ -45,7 +47,9 @@ def make_model(**kwargs):
         model_provider="openai",
         base_url="https://openrouter.ai/api/v1",
         api_key=os.getenv("OPEN_ROUTER_API_KEY"),
-        max_retries=3,
+        max_retries=2,
+        timeout=120,
+        extra_body={"reasoning": {"effort": "low"}},
         **kwargs,
     )
 
@@ -57,6 +61,7 @@ model = make_model()
 model_with_tools = model.bind_tools(tools)
 compress_model = make_model()
 writer_model = make_model()  # model="anthropic:claude-sonnet-4-6", max_tokens=64000
+structure_model = make_model(max_tokens=8000)
 
 
 # ===== RESEARCHER -> WRITER CONTRACT =====
@@ -73,21 +78,6 @@ class ResearchOutput(BaseModel):
     findings: List[Finding]
     open_questions: List[str] = Field(default_factory=list)
 
-
-STRUCTURE_PROMPT = """Convert the research text below into structured findings for a report writer.
-
-OBJECTIVE:
-{brief}
-
-RESEARCH TEXT:
-{text}
-
-Rules:
-- One finding per factual claim; keep numbers, names and dates exactly as written.
-- Attach each claim to the source it came from. Only use URLs that appear in the research text; never invent one.
-- Do not add facts that are not in the text.
-- note: a short caveat (conflicting sources, weak source, outdated) or "" if none.
-- open_questions: parts of the objective the research did not answer."""
 
 
 def format_findings(out: dict) -> str:
@@ -254,22 +244,35 @@ def research(state: AgentState):
     }
 
 
+def fallback_findings(text: str) -> List[Finding]:
+    """Split the compressed notes into findings without an LLM."""
+    findings = []
+    # Format A: "### SOURCE n: Title" blocks with a URL line
+    for b in re.split(r"^###\s+SOURCE\s+\d+:\s*", text, flags=re.M)[1:]:
+        title = b.split("\n", 1)[0].strip()
+        u = re.search(r"https?://[^\s)\]]+", b)
+        kf = re.search(r"\*\*Key Findings\*\*[^\n]*\n(.+?)(?=\n---|\Z)", b, re.S)
+        claim = (kf.group(1) if kf else b).strip().strip('"')[:1200]
+        findings.append(Finding(claim=claim, source_title=title,
+                                source_url=u.group(0) if u else ""))
+    if findings:
+        return findings
+    # Format B: "- claim [n]" bullets plus a "[n] Title: URL" source list
+    sources = {}
+    for m in re.finditer(r"^\[(\d+)\]\s+(.+)$", text, re.M):
+        u = re.search(r"https?://\S+", m.group(2))
+        sources[m.group(1)] = (m.group(2).strip(), u.group(0).rstrip(").,") if u else "")
+    for m in re.finditer(r"^\s*-\s+(.+?)\s*\[(\d+)\]\s*$", text, re.M):
+        t, url = sources.get(m.group(2), ("", ""))
+        findings.append(Finding(claim=m.group(1), source_title=t, source_url=url))
+    return findings or [Finding(claim=text, source_url="", source_title="")]
+
+
 def structure_findings(state: AgentState):
-    """Turn the researcher's compressed text into the structured findings the writer takes."""
+    """Split the researcher's compressed text into findings (no LLM, so it can't fail)."""
     brief = state.get("research_brief", "")
     text = "\n".join(state.get("notes", []))
-    try:
-        out = model.with_structured_output(ResearchOutput).invoke(
-            [HumanMessage(content=STRUCTURE_PROMPT.format(brief=brief, text=text))]
-        )
-    except Exception as e:  # keep the text rather than lose it
-        print(f"Structuring failed, passing text through as one finding: {e}")
-        out = ResearchOutput(objective=brief, findings=[Finding(claim=text, source_url="", source_title="")])
-    out.objective = brief
-    known = text + "\n".join(state.get("raw_notes", []))
-    for f in out.findings:  # drop any URL the model made up
-        if f.source_url and f.source_url not in known:
-            f.source_url = ""
+    out = ResearchOutput(objective=brief, findings=fallback_findings(text))
     return {"research_output": out.model_dump()}
 
 
