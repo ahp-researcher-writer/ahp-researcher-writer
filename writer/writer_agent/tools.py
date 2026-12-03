@@ -25,9 +25,8 @@ from langchain_core.messages import (
 from langchain.tools import ToolRuntime, tool
 from langgraph.types import Command
 
-from prompts import DRAFT_REVIEW_PROMPT
-
 from . import logic
+from .prompts import DRAFT_REVIEW_PROMPT
 from .state import DraftReview
 
 MAX_REVIEW_FAILURES = 2
