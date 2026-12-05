@@ -1,0 +1,93 @@
+{
+  "schema": {
+    "valid": true,
+    "error": ""
+  },
+  "findings": {
+    "num_findings": 61,
+    "source_mode": "general",
+    "empty_findings": false,
+    "url_coverage": 1.0,
+    "url_well_formed": 1.0,
+    "unique_sources": 8,
+    "unique_domains": 8,
+    "findings_with_caveats": 0,
+    "open_questions": [],
+    "parse_fallback_suspected": false,
+    "truncated_claims": 0,
+    "duplicate_claims": 0,
+    "avg_claim_chars": 147,
+    "stray_citation_markers": 0,
+    "short_claims": 0,
+    "low_quality_share": 0.0,
+    "scholarly_domain_share": 0.0,
+    "wikipedia_share": 0.13114754098360656,
+    "top_domains": {
+      "sis.gov.eg": 16,
+      "csa-living.org": 12,
+      "en.wikipedia.org": 8,
+      "wncri.org": 7,
+      "physicstoday.aip.org": 6,
+      "see.news": 5,
+      "bibalex.org": 5,
+      "utterlyinteresting.com": 2
+    },
+    "top_domain_share": 0.26,
+    "top_source_share": 0.26,
+    "concentrated": false,
+    "preferred_source_share": 0.0
+  },
+  "brief": {
+    "criteria": {
+      "score": 0.2857142857142857,
+      "details": [
+        {
+          "criterion": "Covers three branches: Sunni, Shia, Ibadi",
+          "captured": false,
+          "reasoning": "The brief requests an overview of Samira Moussa’s life, education, scientific work, historical context, public role, death, and legacy. It does not mention Islam, religious traditions, or the Sunni, Shia, and Ibadi branches, so a researcher would have no instruction to cover those branches."
+        },
+        {
+          "criterion": "Covers historical origins and the key events behind the split for each branch",
+          "captured": false,
+          "reasoning": "The brief requests an overview of Samira Moussa’s life, career, historical context, death, and legacy. It does not mention a split, branches, or the origins and key events behind any branch split, so a researcher could not act on this criterion from the brief."
+        },
+        {
+          "criterion": "Covers core theological and legal differences, including major schools of jurisprudence",
+          "captured": false,
+          "reasoning": "The brief asks for an overview of Samira Moussa’s life, education, scientific career, historical and Egyptian context, public role, death, and legacy. It does not mention theological or legal differences, or any major schools of jurisprudence, so a researcher would have no direction to cover those topics."
+        },
+        {
+          "criterion": "Gives approximate global population share for each branch",
+          "captured": false,
+          "reasoning": "The brief requests an overview of Samira Moussa’s life, science, historical context, public role, death, and legacy. It does not mention branches, global population shares, or any request to estimate those shares, so a researcher could not act on this criterion from the brief."
+        },
+        {
+          "criterion": "Gives main geographic distribution for each branch",
+          "captured": false,
+          "reasoning": "The brief asks for an overview of Samira Moussa’s life, education, scientific career, historical context, public role, death, and legacy. It does not mention branches or request the main geographic distribution for each branch. A researcher could not act on this criterion from the brief alone."
+        },
+        {
+          "criterion": "Uses scholarly or authoritative sources (academic publications, Pew Research, encyclopedias)",
+          "captured": true,
+          "reasoning": "Captured. The brief explicitly requests a “well-sourced overview” and says to “prioritize reliable primary or institutional sources where available.” Institutional and reliable primary sources are clear forms of authoritative sourcing, preserving the criterion’s intent even though it does not name academic publications, Pew, or encyclopedias individually."
+        },
+        {
+          "criterion": "Presents the branches neutrally without favoring any",
+          "captured": true,
+          "reasoning": "The brief does not use the exact phrase “without favoring any,” but it asks the researcher to assess “the reliability of accounts about its circumstances” and to “distinguish documented facts from disputed or uncertain claims.” Those directions support a balanced, evidence-based treatment of competing accounts rather than presenting one as settled without justification."
+        }
+      ]
+    },
+    "hallucination": {
+      "passed": true,
+      "reasoning": "The brief stays within the stated request for a general, well-sourced overview of Samira Moussa and explicitly identifies the topics to cover. Prioritizing reliable primary or institutional sources and distinguishing documented from disputed claims are stated preferences, not added assumptions."
+    }
+  },
+  "a2a": {
+    "state": "TASK_STATE_COMPLETED",
+    "elapsed_s": 105.7,
+    "polls": 21,
+    "artifact_bytes": 27838
+  },
+  "warning": "--query was given without --config, so the brief and report are being scored against the built-in Islam criteria. Pass --config my_query.json with this query's own criteria; brief scores are meaningless otherwise."
+}

@@ -21,8 +21,9 @@ from langchain_core.messages import (
 from langchain.chat_models import init_chat_model
 
 from state_research import (
-    ResearcherState, ResearcherOutputState, ClarifyWithUser, ResearchQuestion,
+    ResearcherState, ResearcherOutputState, ClarifyWithUser, ResearchQuestion, SourceMode,
 )
+from source_policy import SCHOLARLY_DOMAINS, heuristic_mode
 from utils import tavily_search, get_today_str, think_tool
 from prompt import (
     clarify_with_user_instructions,
@@ -31,6 +32,7 @@ from prompt import (
     compress_research_system_prompt,
     compress_research_human_message,
     final_report_generation_prompt,
+    SOURCE_MODE_PROMPT,
     STRUCTURE_PROMPT,
 
 )
@@ -43,15 +45,38 @@ MAX_TOOL_ITERATIONS = 4  # search/think rounds before the researcher is forced t
 
 def make_model(**kwargs):
     return init_chat_model(
-        model="openrouter/free",
-        model_provider="openai",
-        base_url="https://openrouter.ai/api/v1",
-        api_key=os.getenv("OPEN_ROUTER_API_KEY"),
-        max_retries=2,
-        timeout=120,
-        extra_body={"reasoning": {"effort": "low"}},
-        **kwargs,
+       model="gpt-6-luna",
+           model_provider="openai",
+           api_key=os.getenv("OPENAI_API_KEY"),
+           use_responses_api=True,
+           reasoning={"effort": "medium"},
+           max_retries=3
     )
+# model = init_chat_model(
+#     model="gpt-6-luna",
+#     model_provider="openai",
+#     api_key=os.getenv("OPENAI_API_KEY"),
+#     use_responses_api=True,
+#     reasoning={"effort": "medium"},
+#     max_retries=3
+# )
+
+
+def text_of(content) -> str:
+    """Plain text from a message's content.
+
+    With the OpenAI Responses API, content is a list of blocks (reasoning, text, ...)
+    instead of a string. Only the text blocks are kept; reasoning blocks are skipped.
+    """
+    if isinstance(content, str):
+        return content
+    parts = []
+    for block in content or []:
+        if isinstance(block, str):
+            parts.append(block)
+        elif isinstance(block, dict) and block.get("type") in ("text", "output_text"):
+            parts.append(block.get("text", ""))
+    return "".join(parts)
 
 
 tools = [tavily_search, think_tool]
@@ -77,6 +102,7 @@ class ResearchOutput(BaseModel):
     objective: str
     findings: List[Finding]
     open_questions: List[str] = Field(default_factory=list)
+    source_mode: str = "general"  # which source policy produced these findings
 
 
 
@@ -104,6 +130,7 @@ class AgentInputState(MessagesState):
 
 class AgentState(MessagesState):
     research_brief: Optional[str]
+    source_mode: str
     notes: Annotated[List[str], operator.add]
     raw_notes: Annotated[List[str], operator.add]
     research_output: dict
@@ -140,9 +167,29 @@ def write_research_brief(state: AgentState):
     except Exception as e:  # fall back to the user's own words
         print(f"Brief generation failed, using the user's message: {e}")
         brief = next(
-            (str(m.content) for m in reversed(state["messages"]) if m.type == "human"), ""
+            (text_of(m.content) for m in reversed(state["messages"]) if m.type == "human"), ""
         )
     return {"research_brief": brief}
+
+
+def classify_sources(state: AgentState):
+    """Decide whether this query is researched on scholarly sites only or on the open web."""
+    forced = os.getenv("SOURCE_MODE", "auto").strip().lower()
+    if forced in ("scholarly", "general", "open"):
+        return {"source_mode": forced}
+    brief = state.get("research_brief", "")
+    try:
+        decision = model.with_structured_output(SourceMode).invoke(
+            [HumanMessage(content=SOURCE_MODE_PROMPT.format(research_brief=brief))]
+        )
+        mode = decision.mode
+        print(f"Source mode: {mode} ({decision.reasoning})")
+        return {"source_mode": mode}
+    except Exception as e:  # never block research on this decision
+        print(f"Source-mode classification failed, using keyword heuristic: {e}")
+        mode = heuristic_mode(brief)
+    print(f"Source mode: {mode}")
+    return {"source_mode": mode}
 
 
 # ===== RESEARCHER AGENT NODES =====
@@ -168,7 +215,13 @@ def tool_node(state: ResearcherState):
     outputs = []
     for tc in tool_calls:
         try:
-            obs = tools_by_name[tc["name"]].invoke(tc["args"])
+            args = dict(tc["args"])
+            if tc["name"] == "tavily_search":
+                if state.get("source_mode") == "scholarly":
+                    args["include_domains"] = SCHOLARLY_DOMAINS  # restrict this search to scholarly sites
+                elif state.get("source_mode") == "open":
+                    args["exclude_domains"] = []  # nothing excluded: social media, marketplaces, forums are fine
+            obs = tools_by_name[tc["name"]].invoke(args)
         except Exception as e:  # a failed search shouldn't kill the run
             obs = f"Tool '{tc['name']}' failed: {e}"
         outputs.append(ToolMessage(content=obs, name=tc["name"], tool_call_id=tc["id"]))
@@ -183,7 +236,7 @@ def compress_research(state: ResearcherState) -> dict:
     """Compress research messages and tool outputs into a concise summary."""
     # research_topic is required by the human prompt; fall back to the first message
     # so calling researcher_agent directly (as run.py does) still works.
-    topic = state.get("research_topic") or str(state["researcher_messages"][0].content)
+    topic = state.get("research_topic") or text_of(state["researcher_messages"][0].content)
 
     messages = (
         [SystemMessage(content=compress_research_system_prompt.format(date=get_today_str()))]
@@ -191,14 +244,16 @@ def compress_research(state: ResearcherState) -> dict:
         + [HumanMessage(content=compress_research_human_message.format(research_topic=topic))]
     )
     response = compress_model.invoke(messages)
+    if not text_of(response.content).strip():  # free models sometimes return nothing: retry once
+        response = compress_model.invoke(messages)
 
     raw_notes = [
-        str(m.content) for m in filter_messages(
+        text_of(m.content) for m in filter_messages(
             state["researcher_messages"], include_types=["tool", "ai"]
         )
     ]
     return {
-        "compressed_research": str(response.content),
+        "compressed_research": text_of(response.content),
         "raw_notes": ["\n".join(raw_notes)],
     }
 
@@ -234,9 +289,19 @@ researcher_agent = researcher_builder.compile()
 def research(state: AgentState):
     """Run the single researcher on the brief and store its findings."""
     brief = state.get("research_brief", "")
+    mode = state.get("source_mode", "general")
+    message = brief
+    if mode == "scholarly":
+        message += ("\n\nSource policy: searches are limited to scholarly and reference sites "
+                    "(journals, databases, university and encyclopedia pages).")
+    elif mode == "open":
+        message += ("\n\nSource policy: any website is allowed, including social media pages (Instagram, Facebook, "
+                    "TikTok), marketplaces, forums and local business pages. For shops and businesses, their own "
+                    "pages and social profiles are valid sources.")
     result = researcher_agent.invoke({
-        "researcher_messages": [HumanMessage(content=brief)],
+        "researcher_messages": [HumanMessage(content=message)],
         "research_topic": brief,
+        "source_mode": mode,
     })
     return {
         "notes": [result.get("compressed_research", "")],
@@ -244,7 +309,7 @@ def research(state: AgentState):
     }
 
 
-def fallback_findings(text: str) -> List[Finding]:
+def _parse_findings(text: str) -> List[Finding]:
     """Split the compressed notes into findings without an LLM."""
     findings = []
     # Format A: "### SOURCE n: Title" blocks with a URL line
@@ -268,11 +333,79 @@ def fallback_findings(text: str) -> List[Finding]:
     return findings or [Finding(claim=text, source_url="", source_title="")]
 
 
+# A gap is a statement about the research itself ("not found: X", "details were not captured"),
+# not a fact that happens to contain "not found" (e.g. "the driver was not found").
+GAP_RE = re.compile(
+    r"^\W*(?:caveat:\s*)?not found\b"
+    r"|not (?:fully )?captured"
+    r"|\bno (?:specific )?(?:data|information|results?|sources?) (?:was |were )?(?:found|available|captured|located)\b"
+    r"|\b(?:could|did|do|does) not (?:find|locate)\b"
+    r"|(?:search )?results? (?:do|does|did) not (?:contain|include|mention|provide)",
+    re.I,
+)
+MIN_CLAIM_CHARS = 25
+
+
+def _clean_claim(c: str) -> str:
+    """Drop leftover [n] citation markers and trailing ellipses from a claim."""
+    c = re.sub(r"\s*(?:\[\d+\])+", "", c)
+    return re.sub(r"(?:\.\.\.|\u2026)\s*$", "", c).strip()
+
+
+def split_findings(text: str):
+    """Parse notes into (findings, gaps): cleaned claims, plus statements that say something was not found."""
+    parsed = _parse_findings(text)
+    if len(parsed) <= 1:  # parser fell back to one blob; keep it untouched
+        return parsed, []
+    findings, gaps, seen = [], [], set()
+    for f in parsed:
+        f.claim = _clean_claim(f.claim)
+        if len(f.claim) < MIN_CLAIM_CHARS:
+            continue  # fragments such as "Kenya"
+        norm = re.sub(r"\W+", " ", f.claim.lower()).strip()
+        # Long identical text on two URLs is a mirror/copy of one page, not independent corroboration.
+        key = (norm,) if len(norm) >= 80 else (norm, f.source_url)
+        if key in seen:
+            continue
+        seen.add(key)
+        if GAP_RE.search(f.claim) and len(f.claim) < 300:
+            if f.claim not in gaps:
+                gaps.append(f.claim)  # a gap report, not a fact
+        else:
+            findings.append(f)
+    return (findings or parsed), gaps
+
+
+SRC_RE = re.compile(
+    r"--- SOURCE \d+: (.+?) ---\s*\nURL: (\S+)\s*\n\s*SUMMARY:\n(.*?)(?=\n-{20,}|\Z)", re.S
+)
+
+
+def parse_raw_sources(raw: str) -> List[Finding]:
+    """Findings straight from the search tool output (known format, correct URL per claim).
+    Used when the compressed notes are empty or could not be parsed."""
+    seen, out = set(), []
+    for title, url, body in SRC_RE.findall(raw):
+        claim = body.strip()[:1200]
+        if url in seen or len(claim) < MIN_CLAIM_CHARS:
+            continue
+        seen.add(url)
+        out.append(Finding(claim=claim, source_title=title.strip(), source_url=url))
+    return out
+
+
 def structure_findings(state: AgentState):
     """Split the researcher's compressed text into findings (no LLM, so it can't fail)."""
     brief = state.get("research_brief", "")
     text = "\n".join(state.get("notes", []))
-    out = ResearchOutput(objective=brief, findings=fallback_findings(text))
+    findings, gaps = split_findings(text) if text.strip() else ([], [])
+    sourced = sum(1 for f in findings if f.source_url)
+    if not findings or sourced < len(findings) / 2:  # most claims have no URL: they cannot be cited
+        raw_findings = parse_raw_sources("\n".join(state.get("raw_notes", [])))
+        if raw_findings:  # compression was empty or unparseable: use the search results directly
+            findings = raw_findings
+    out = ResearchOutput(objective=brief, findings=findings, open_questions=gaps,
+                         source_mode=state.get("source_mode", "general"))
     return {"research_output": out.model_dump()}
 
 
@@ -284,9 +417,10 @@ def final_report_generation(state: AgentState):
         date=get_today_str(),
     )
     report = writer_model.invoke([HumanMessage(content=prompt)])
+    text = text_of(report.content)  # Responses API returns a list of blocks, not a str
     return {
-        "final_report": report.content,
-        "messages": [AIMessage(content="Here is the final report: " + report.content)],
+        "final_report": text,
+        "messages": [AIMessage(content="Here is the final report: " + text)],
     }
 
 
@@ -295,12 +429,14 @@ def final_report_generation(state: AgentState):
 builder = StateGraph(AgentState, input_schema=AgentInputState)
 builder.add_node("clarify_with_user", clarify_with_user)
 builder.add_node("write_research_brief", write_research_brief)
+builder.add_node("classify_sources", classify_sources)
 builder.add_node("research", research)
 builder.add_node("structure_findings", structure_findings)
 builder.add_node("final_report_generation", final_report_generation)
 
 builder.add_edge(START, "clarify_with_user")  # clarify_with_user routes itself via Command
-builder.add_edge("write_research_brief", "research")
+builder.add_edge("write_research_brief", "classify_sources")
+builder.add_edge("classify_sources", "research")
 builder.add_edge("research", "structure_findings")
 builder.add_edge("structure_findings", "final_report_generation")
 builder.add_edge("final_report_generation", END)

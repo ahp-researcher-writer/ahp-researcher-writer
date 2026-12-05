@@ -112,6 +112,13 @@ Think like a human researcher with limited time. Follow these steps:
 5. **Stop when you can answer confidently** - Don't keep searching for perfection
 </Instructions>
 
+<Source Quality>
+- Follow any source requirements stated in the research brief (for example scholarly, official, news, specific sites or languages). If the brief states none, use reputable sources suited to the topic and avoid content farms and unattributed posts.
+- For statistics, look for the most recent data available and state its year.
+- Give every entity or option named in the question its own search; do not leave one thinly covered.
+- If you cannot find something, say so explicitly ("not found: ...") instead of leaving it out.
+</Source Quality>
+
 <Hard Limits>
 **Tool Call Budgets** (Prevent excessive searching):
 - **Simple queries**: Use 2-3 search tool calls maximum
@@ -362,8 +369,16 @@ CRITICAL REQUIREMENTS:
 - Organize the information in a cleaner format but keep all the substance
 - Include ALL sources and citations found during research
 - Remember this research was conducted to answer the specific question above
+FORMAT RULES FOR EVERY FINDING:
+- Write each finding as a standalone factual statement about the topic itself.
+- Never write phrases like "the search result says", "another result says" or "the X result".
+  Name the source only in its title and URL.
+- No markdown bold or italics inside findings.
+- Do not add commentary about the data's quality; put caveats in a separate line starting with "Caveat:".
+- Every finding must contain only facts stated in the one source it cites. Do not add background knowledge and do not merge facts from different sources into one finding. If a fact comes from two sources, write two findings.
 
 The cleaned findings will be used for final report generation, so comprehensiveness is critical."""
+
 
 final_report_generation_prompt = """Based on all the research conducted, create a comprehensive, well-structured answer to the overall research brief:
 <Research Brief>
@@ -596,3 +611,75 @@ Rules:
 - Prefer academic, encyclopedia and official sources. For social media, blogs, vendor pages or aggregators, either skip the finding or say so in note.
 
 Do not add facts that are not in the notes. Set objective to the research brief."""
+
+# ===== Evaluation prompts (used by evaluation.py) =====
+
+REPORT_COVERAGE_PROMPT = """You are checking whether a research report covers a required item.
+
+<required_item>
+{criterion}
+</required_item>
+
+<report>
+{report}
+</report>
+
+Return is_captured=true only if the report substantively addresses the item (not just a passing mention).
+Give brief reasoning that points to the part of the report that covers it, or says what is missing."""
+
+FAITHFULNESS_PROMPT = """Check a report against the findings it was written from.
+
+<findings>
+{findings}
+</findings>
+
+<report>
+{report}
+</report>
+
+List:
+- unsupported_claims: specific factual claims (numbers, dates, names, events) in the report that do not appear in the findings.
+- misattributed_claims: claims cited to a source whose finding does not say that.
+General connective writing and structure are fine. Be strict about numbers and dates.
+Set faithful=false if any material claim is unsupported or misattributed."""
+
+CLAIM_VERIFY_PROMPT = """You are verifying one claim against passages taken from the web page it cites.
+
+<claim>
+{claim}
+</claim>
+
+<source_passages>
+{passages}
+</source_passages>
+
+Decide:
+- supported: the passages state or clearly imply the claim, including its numbers, names and dates.
+- partially_supported: the passages support only part of the claim, give a different number or date, or are too vague.
+- not_supported: the passages do not contain the claim, or contradict it.
+Use only the passages, not outside knowledge. If the passages are unrelated to the claim, answer not_supported.
+Give brief reasoning."""
+
+SOURCE_MODE_PROMPT = """Decide where a research agent should look for sources for this research brief.
+
+<research_brief>
+{research_brief}
+</research_brief>
+
+Pick exactly one mode:
+
+"scholarly" - the topic is scientific, medical or technical (health and medicine, natural sciences, engineering,
+computer science research, scientific findings and statistics), OR the brief explicitly asks for academic,
+scholarly, peer-reviewed or scientific sources. A subject merely being studied in school or university (history,
+literature, religion, geography, art) is NOT enough by itself.
+
+"open" - social media, marketplaces and forums are legitimate sources: shopping and where to buy things, shops and
+small sellers, local businesses and places, restaurants, events, influencers and brands, community opinions,
+reviews and trends, or the brief names platforms such as Instagram, Facebook, TikTok, Reddit or YouTube.
+
+"general" - everything else: news, business and company information, how-to guides, entertainment, and factual
+overviews of history, culture, people, places or religion unless the brief asks for academic sources.
+Ordinary websites are right, but social media and Q&A sites are not.
+
+If the brief explicitly names the kinds of sources to use, follow that. When unsure, choose "general".
+Give a one-sentence reason."""
