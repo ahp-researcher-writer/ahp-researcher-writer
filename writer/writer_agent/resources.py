@@ -28,6 +28,13 @@ def _describe(path: Path, text: str) -> str:
     return first_line[:120] or path.name
 
 
+def resource_from_brief(name: str, brief: dict) -> dict:
+    """Build one resource from a research brief that arrived over the network
+    (A2A now, AHP later) instead of from a file."""
+    text = json.dumps(brief, indent=2, ensure_ascii=False)
+    return {"description": _describe(Path(name), text), "text": text}
+
+
 def load_resources(folder: str | Path) -> dict:
     folder = Path(folder)
     if not folder.is_dir():
