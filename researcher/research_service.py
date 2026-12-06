@@ -13,4 +13,6 @@ def run_research(brief: str) -> dict:
     if not output:
         # The agent asked a clarifying question instead of researching.
         raise ClarificationNeeded(str(result["messages"][-1].content))
+    if not any(str(f.get("claim", "")).strip() for f in output.get("findings", [])):
+        raise RuntimeError("Research produced no findings (empty compression and no parsable search results).")
     return output

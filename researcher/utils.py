@@ -1,4 +1,3 @@
-
 """Research Utilities and Tools.
 
 This module provides search and content processing utilities for the research agent,
@@ -44,14 +43,24 @@ def get_current_dir() -> Path:
 # ===== CONFIGURATION =====
 
 summarization_model = init_chat_model(
-    model="openrouter/free",
+    model="gpt-6-luna",
     model_provider="openai",
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPEN_ROUTER_API_KEY"),
-       max_retries=3,
-       extra_body={"reasoning": {"effort": "low"}},
+    api_key=os.getenv("OPENAI_API_KEY"),
+    use_responses_api=True,
+    reasoning={"effort": "low"},
+    max_retries=3,
 )
 tavily_client = TavilyClient()
+
+# Domains never worth citing. Override with the EXCLUDE_DOMAINS env var (comma-separated);
+# set EXCLUDE_DOMAINS= (empty) to disable, e.g. when the user wants forum or video sources.
+# _DEFAULT_EXCLUDE = "facebook.com,instagram.com,tiktok.com,pinterest.com,quora.com"
+_DEFAULT_EXCLUDE = (
+    "facebook.com,instagram.com,tiktok.com,pinterest.com,quora.com,"
+    "godtheories.com,mmsglobalfoundation.org,kids.kiddle.co,simple.wikipedia.org,"
+    "ilmify.app,diffen.com,history.com,religion.fandom.com,fandom.com"
+)
+EXCLUDE_DOMAINS = [d.strip() for d in os.getenv("EXCLUDE_DOMAINS", _DEFAULT_EXCLUDE).split(",") if d.strip()]
 
 # ===== SEARCH FUNCTIONS =====
 
@@ -60,6 +69,8 @@ def tavily_search_multiple(
     max_results: int = 3, 
     topic: Literal["general", "news", "finance"] = "general", 
     include_raw_content: bool = True, 
+    exclude_domains: List[str] | None = None,
+    include_domains: List[str] | None = None,
 ) -> List[dict]:
     """Perform search using Tavily API for multiple queries.
 
@@ -80,7 +91,9 @@ def tavily_search_multiple(
             query,
             max_results=max_results,
             include_raw_content=include_raw_content,
-            topic=topic
+            topic=topic,
+            exclude_domains=exclude_domains or [],
+            include_domains=include_domains or [],
         )
         search_docs.append(result)
 
@@ -181,6 +194,8 @@ def tavily_search(
     query: str,
     max_results: Annotated[int, InjectedToolArg] = 3,
     topic: Annotated[Literal["general", "news", "finance"], InjectedToolArg] = "general",
+    include_domains: Annotated[List[str] | None, InjectedToolArg] = None,
+    exclude_domains: Annotated[List[str] | None, InjectedToolArg] = None,
 ) -> str:
     """Fetch results from Tavily search API with content summarization.
 
@@ -188,26 +203,35 @@ def tavily_search(
         query: A single search query to execute
         max_results: Maximum number of results to return
         topic: Topic to filter results by ('general', 'news', 'finance')
+        include_domains: If given, search only these domains (set by the agent for scholarly queries)
+        exclude_domains: Domains to leave out. None uses the default exclude list; an empty list excludes nothing
 
     Returns:
         Formatted string of search results with summaries
     """
-    # Execute search for single query
-    search_results = tavily_search_multiple(
-        [query],  # Convert single query to list for the internal function
-        max_results=max_results,
-        topic=topic,
-        include_raw_content=True,
-    )
+    excl = EXCLUDE_DOMAINS if exclude_domains is None else exclude_domains
 
-    # Deduplicate results by URL to avoid processing duplicate content
-    unique_results = deduplicate_search_results(search_results)
+    def run(domains):
+        found = tavily_search_multiple(
+            [query],  # Convert single query to list for the internal function
+            max_results=max_results,
+            topic=topic,
+            include_raw_content=True,
+            exclude_domains=excl,
+            include_domains=domains,
+        )
+        # Deduplicate results by URL to avoid processing duplicate content
+        return process_search_results(deduplicate_search_results(found))
 
-    # Process results with summarization
-    summarized_results = process_search_results(unique_results)
+    summarized_results = run(include_domains)
+    note = ""
+    if include_domains and not summarized_results:
+        # Restricted search found nothing: fall back to the open web instead of returning nothing.
+        summarized_results = run(None)
+        note = "(No results on scholarly sites for this query; the results below are from the general web.)\n\n"
 
     # Format output for consumption
-    return format_search_output(summarized_results)
+    return note + format_search_output(summarized_results)
 
 @tool(parse_docstring=True)
 def think_tool(reflection: str) -> str:
