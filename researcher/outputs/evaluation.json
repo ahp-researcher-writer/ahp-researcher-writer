@@ -4,90 +4,246 @@
     "error": ""
   },
   "findings": {
-    "num_findings": 61,
-    "source_mode": "general",
+    "num_findings": 49,
+    "source_mode": "scholarly",
     "empty_findings": false,
     "url_coverage": 1.0,
     "url_well_formed": 1.0,
-    "unique_sources": 8,
-    "unique_domains": 8,
+    "unique_sources": 13,
+    "unique_domains": 4,
     "findings_with_caveats": 0,
     "open_questions": [],
     "parse_fallback_suspected": false,
     "truncated_claims": 0,
     "duplicate_claims": 0,
-    "avg_claim_chars": 147,
+    "avg_claim_chars": 253,
     "stray_citation_markers": 0,
     "short_claims": 0,
     "low_quality_share": 0.0,
-    "scholarly_domain_share": 0.0,
-    "wikipedia_share": 0.13114754098360656,
+    "scholarly_domain_share": 1.0,
+    "wikipedia_share": 0.0,
     "top_domains": {
-      "sis.gov.eg": 16,
-      "csa-living.org": 12,
-      "en.wikipedia.org": 8,
-      "wncri.org": 7,
-      "physicstoday.aip.org": 6,
-      "see.news": 5,
-      "bibalex.org": 5,
-      "utterlyinteresting.com": 2
+      "pmc.ncbi.nlm.nih.gov": 20,
+      "pubmed.ncbi.nlm.nih.gov": 11,
+      "link.springer.com": 10,
+      "mdpi.com": 8
     },
-    "top_domain_share": 0.26,
-    "top_source_share": 0.26,
-    "concentrated": false,
-    "preferred_source_share": 0.0
+    "top_domain_share": 0.41,
+    "top_source_share": 0.16,
+    "concentrated": false
+  },
+  "claim_verification": {
+    "checked": 15,
+    "unreachable": 5,
+    "supported": 3,
+    "partially_supported": 1,
+    "not_supported": 6,
+    "supported_rate": 0.3,
+    "supported_or_partial_rate": 0.4,
+    "details": [
+      {
+        "claim": "The same review discusses safety and efficacy issues involving diabetes treatments during fasting and proposes expert-based guidance for people with type 1 or t",
+        "url": "https://www.mdpi.com/2072-6643/11/4/873",
+        "verdict": "unreachable",
+        "method": "fetch"
+      },
+      {
+        "claim": "Of the 139 participants randomized in the 12-month trial of calorie restriction with or without TRE, 118 (84.9%) completed the 12-month follow-up.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+        "verdict": "unreachable",
+        "method": "fetch"
+      },
+      {
+        "claim": "In that secondary analysis of insulin-resistant participants, ADF produced greater reductions in fasting insulin (−52 ± 9%) and HOMA-IR (−53 ± 9%) at month 12 t",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
+        "method": "llm",
+        "verdict": "not_supported",
+        "word_coverage": 0.0,
+        "numbers_found": false,
+        "reasoning": "The only passage is a browser verification notice and contains no information about insulin-resistant participants, ADF, CR, or the reported month-12 results."
+      },
+      {
+        "claim": "The 2024 network meta-analysis defined TRE as consuming food within a daily window of less than 12 hours.",
+        "url": "https://link.springer.com/article/10.1186/s12966-024-01657-9",
+        "method": "llm",
+        "verdict": "supported",
+        "word_coverage": 0.82,
+        "numbers_found": true,
+        "reasoning": "The passage identifies the article as published in 2024 and defines Time-Restricted Eating (TRE) as consuming within a daily window of less than 12 hours."
+      },
+      {
+        "claim": "A 2025 systematic review and network meta-analysis included 56 studies. With high certainty of evidence, modified ADF was the most effective intervention compar",
+        "url": "https://link.springer.com/article/10.1007/s13668-025-00684-7",
+        "method": "llm",
+        "verdict": "supported",
+        "word_coverage": 1.0,
+        "numbers_found": true,
+        "reasoning": "The passage states that 56 studies were included and reports high-certainty evidence that modified alternate-day fasting was most effective versus a usual diet for the four listed outcomes, with the same effect estimates and confidence intervals. The claim’s weight interval is −7.04 to −3.32, while another section of the passage gives −7.04 to −3.22; the stated results section matches the claim."
+      },
+      {
+        "claim": "The same review and meta-analysis suggested that timing of food intake is important and that early TRE may have greater metabolic benefits than late TRE, at lea",
+        "url": "https://link.springer.com/article/10.1007/s11154-023-09853-x",
+        "method": "llm",
+        "verdict": "supported",
+        "word_coverage": 0.96,
+        "numbers_found": true,
+        "reasoning": "The passage explicitly says timing is a key factor, eTRE has greater metabolic benefits than lTRE at least for fasting glucose in people with overweight or obesity, and significant fasting-glucose reductions were reported only in eTRE studies using breakfast before 9 a.m. or dinner before 4 p.m."
+      },
+      {
+        "claim": "In a 12-month randomized controlled trial, adults with obesity were assigned to early TRE—eating between 8:00 a.m. and 4:00 p.m.—combined with intentional calor",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+        "verdict": "unreachable",
+        "method": "fetch"
+      },
+      {
+        "claim": "A secondary analysis examined 43 insulin-resistant participants from the 12-month ADF trial. It reported that weight loss relative to controls was not different",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
+        "method": "llm",
+        "verdict": "not_supported",
+        "word_coverage": 0.0,
+        "numbers_found": false,
+        "reasoning": "The only passage is a browser CAPTCHA notice. It contains no information about the trial, participants, outcomes, or reported statistics."
+      },
+      {
+        "claim": "The same 2026 narrative review states that fasting has been identified as a risk factor for disordered eating and orthorexia, and that potential adverse psychol",
+        "url": "https://www.mdpi.com/1648-9144/62/8/1513",
+        "verdict": "unreachable",
+        "method": "fetch"
+      },
+      {
+        "claim": "A report comparing TRE-plus-energy-restriction trials states that Liu and colleagues found similar 12-month weight reductions with 8-hour TRE plus calorie count",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
+        "method": "llm",
+        "verdict": "not_supported",
+        "word_coverage": 0.0,
+        "numbers_found": false,
+        "reasoning": "The only passage is a browser verification message and provides no information about Liu, TRE, calorie restriction, participants, or weight-loss results."
+      },
+      {
+        "claim": "A 2024 systematic review and network meta-analysis included RCTs comparing ADF, short-term fasting, TRE, and continuous energy restriction, with weight as the p",
+        "url": "https://link.springer.com/article/10.1186/s12966-024-01657-9",
+        "method": "llm",
+        "verdict": "partially_supported",
+        "word_coverage": 1.0,
+        "numbers_found": true,
+        "reasoning": "The passage identifies a 2024 systematic review and network meta-analysis of four regimens (ADF, TRE, CER, and STF), and says randomized controlled trials informed the review. It describes weight loss under “Primary outcomes.” But it does not establish that fasting glucose and HOMA-IR were secondary outcomes."
+      },
+      {
+        "claim": "A systematic review of TRE-plus-calorie-restriction trials reports that 12-month early TRE plus CR and daily CR produced similar weight reductions, and that a t",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
+        "method": "llm",
+        "verdict": "not_supported",
+        "word_coverage": 0.0,
+        "numbers_found": false,
+        "reasoning": "The only passage is a browser reCAPTCHA notice and contains no information about TRE, calorie restriction, trial durations, or weight reductions."
+      },
+      {
+        "claim": "Mean weight loss in the ADF and daily CR groups was similar at month 6: −6.8% (95% CI, −9.1% to −4.5%) with ADF and −6.8% (95% CI, −9.1% to −4.6%) with CR. At m",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+        "method": "llm",
+        "verdict": "not_supported",
+        "word_coverage": 0.0,
+        "numbers_found": false,
+        "reasoning": "The only passage is a browser access notice and contains no information about weight loss or ADF and CR results."
+      },
+      {
+        "claim": "Caveat: The cited safety reviews include broader intermittent or prolonged fasting guidance, not only the particular TRE or ADF protocols tested in weight-loss ",
+        "url": "https://www.mdpi.com/2072-6643/11/4/873",
+        "verdict": "unreachable",
+        "method": "fetch"
+      },
+      {
+        "claim": "A 12-month RCT registered as NCT04692532 compared TRE without calorie counting, CR with calorie counting, and a control condition.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
+        "method": "llm",
+        "verdict": "not_supported",
+        "word_coverage": 0.0,
+        "numbers_found": false,
+        "reasoning": "The passage only shows a browser verification notice and provides no information about an RCT, its duration, interventions, or registration number."
+      }
+    ]
   },
   "brief": {
     "criteria": {
-      "score": 0.2857142857142857,
+      "score": 1.0,
       "details": [
         {
-          "criterion": "Covers three branches: Sunni, Shia, Ibadi",
-          "captured": false,
-          "reasoning": "The brief requests an overview of Samira Moussa’s life, education, scientific work, historical context, public role, death, and legacy. It does not mention Islam, religious traditions, or the Sunni, Shia, and Ibadi branches, so a researcher would have no instruction to cover those branches."
-        },
-        {
-          "criterion": "Covers historical origins and the key events behind the split for each branch",
-          "captured": false,
-          "reasoning": "The brief requests an overview of Samira Moussa’s life, career, historical context, death, and legacy. It does not mention a split, branches, or the origins and key events behind any branch split, so a researcher could not act on this criterion from the brief."
-        },
-        {
-          "criterion": "Covers core theological and legal differences, including major schools of jurisprudence",
-          "captured": false,
-          "reasoning": "The brief asks for an overview of Samira Moussa’s life, education, scientific career, historical and Egyptian context, public role, death, and legacy. It does not mention theological or legal differences, or any major schools of jurisprudence, so a researcher would have no direction to cover those topics."
-        },
-        {
-          "criterion": "Gives approximate global population share for each branch",
-          "captured": false,
-          "reasoning": "The brief requests an overview of Samira Moussa’s life, science, historical context, public role, death, and legacy. It does not mention branches, global population shares, or any request to estimate those shares, so a researcher could not act on this criterion from the brief."
-        },
-        {
-          "criterion": "Gives main geographic distribution for each branch",
-          "captured": false,
-          "reasoning": "The brief asks for an overview of Samira Moussa’s life, education, scientific career, historical context, public role, death, and legacy. It does not mention branches or request the main geographic distribution for each branch. A researcher could not act on this criterion from the brief alone."
-        },
-        {
-          "criterion": "Uses scholarly or authoritative sources (academic publications, Pew Research, encyclopedias)",
+          "criterion": "Compare intermittent fasting (time-restricted eating and alternate-day fasting) with continuous daily calorie restriction.",
           "captured": true,
-          "reasoning": "Captured. The brief explicitly requests a “well-sourced overview” and says to “prioritize reliable primary or institutional sources where available.” Institutional and reliable primary sources are clear forms of authoritative sourcing, preserving the criterion’s intent even though it does not name academic publications, Pew, or encyclopedias individually."
+          "reasoning": "The brief explicitly asks, “how do time-restricted eating and alternate-day fasting compare with continuous daily calorie restriction over 3–12 months?” This directly names both forms of intermittent fasting and the continuous-restriction comparator, preserving the criterion’s comparative intent. It also specifies outcomes and asks for neutral presentation."
         },
         {
-          "criterion": "Presents the branches neutrally without favoring any",
+          "criterion": "Focus on adults with overweight or obesity.",
           "captured": true,
-          "reasoning": "The brief does not use the exact phrase “without favoring any,” but it asks the researcher to assess “the reliability of accounts about its circumstances” and to “distinguish documented facts from disputed or uncertain claims.” Those directions support a balanced, evidence-based treatment of competing accounts rather than presenting one as settled without justification."
+          "reasoning": "The brief explicitly opens, “For adults with overweight or obesity,” making this population the stated focus of the research."
+        },
+        {
+          "criterion": "For each approach, cover typical weight loss achieved over 3 to 12 months.",
+          "captured": true,
+          "reasoning": "Captured explicitly: the brief asks how the approaches compare “over 3–12 months” and instructs researchers to “For each approach, assess typical weight loss.” This preserves both the time frame and the requirement to report weight loss for each approach."
+        },
+        {
+          "criterion": "For each approach, cover effects on blood sugar, insulin resistance, and blood pressure.",
+          "captured": true,
+          "reasoning": "Captured. The brief explicitly asks researchers to assess, “for each approach,” effects on “blood glucose or glycemic control, insulin resistance, and blood pressure.” Blood glucose/glycemic control is an equivalent rendering of blood sugar, and all three requested outcomes are named."
+        },
+        {
+          "criterion": "For each approach, cover how well people stick to it.",
+          "captured": true,
+          "reasoning": "Captured. The brief explicitly asks researchers to assess “adherence and dropout” for each approach, which directly addresses how well people stick to time-restricted eating, alternate-day fasting, and continuous daily calorie restriction."
+        },
+        {
+          "criterion": "For each approach, cover reported side effects and safety concerns.",
+          "captured": true,
+          "reasoning": "The brief explicitly directs the researcher, for each approach, to assess “reported side effects and other safety concerns.” This directly captures the criterion and makes it actionable for the comparison."
+        },
+        {
+          "criterion": "For each approach, identify groups who should avoid it or get medical supervision.",
+          "captured": true,
+          "reasoning": "Captured. The brief explicitly asks researchers to assess “which groups should avoid the approach or use it only with medical supervision,” and applies this to each approach under comparison. This directly preserves the criterion’s avoid-or-supervise requirement."
+        },
+        {
+          "criterion": "Prefer systematic reviews, meta-analyses, and randomized controlled trials published since 2015.",
+          "captured": true,
+          "reasoning": "Captured. The brief explicitly says, “Prioritize systematic reviews, meta-analyses, and randomized controlled trials published since 2015,” directly matching the criterion."
+        },
+        {
+          "criterion": "Note where the evidence is weak or conflicting.",
+          "captured": true,
+          "reasoning": "The brief explicitly instructs researchers to “Note where evidence is weak, inconsistent, or limited,” directly capturing the criterion to identify weak or conflicting evidence."
+        },
+        {
+          "criterion": "Present both approaches neutrally and do not recommend one over the other.",
+          "captured": true,
+          "reasoning": "The brief explicitly states: “Present the approaches neutrally and do not recommend one over another.” This directly captures the criterion and gives researchers clear, actionable guidance to avoid favoring either approach."
         }
       ]
     },
     "hallucination": {
       "passed": true,
-      "reasoning": "The brief stays within the stated request for a general, well-sourced overview of Samira Moussa and explicitly identifies the topics to cover. Prioritizing reliable primary or institutional sources and distinguishing documented from disputed claims are stated preferences, not added assumptions."
+      "reasoning": "The brief stays within the stated comparison and requested outcomes. Its source-linking and study-context details support the requested evidence review and do not introduce an unwarranted preference or scope assumption."
     }
   },
   "a2a": {
     "state": "TASK_STATE_COMPLETED",
-    "elapsed_s": 105.7,
-    "polls": 21,
-    "artifact_bytes": 27838
+    "elapsed_s": 115.6,
+    "polls": 23,
+    "artifact_bytes": 27436,
+    "clarifications": 0
   },
-  "warning": "--query was given without --config, so the brief and report are being scored against the built-in Islam criteria. Pass --config my_query.json with this query's own criteria; brief scores are meaningless otherwise."
+  "criteria_used": {
+    "source": "derived from the query",
+    "criteria": [
+      "Compare intermittent fasting (time-restricted eating and alternate-day fasting) with continuous daily calorie restriction.",
+      "Focus on adults with overweight or obesity.",
+      "For each approach, cover typical weight loss achieved over 3 to 12 months.",
+      "For each approach, cover effects on blood sugar, insulin resistance, and blood pressure.",
+      "For each approach, cover how well people stick to it.",
+      "For each approach, cover reported side effects and safety concerns.",
+      "For each approach, identify groups who should avoid it or get medical supervision.",
+      "Prefer systematic reviews, meta-analyses, and randomized controlled trials published since 2015.",
+      "Note where the evidence is weak or conflicting.",
+      "Present both approaches neutrally and do not recommend one over the other."
+    ]
+  }
 }

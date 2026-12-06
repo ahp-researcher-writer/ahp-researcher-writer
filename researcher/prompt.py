@@ -683,3 +683,18 @@ Ordinary websites are right, but social media and Q&A sites are not.
 
 If the brief explicitly names the kinds of sources to use, follow that. When unsure, choose "general".
 Give a one-sentence reason."""
+
+CRITERIA_EXTRACT_PROMPT = """Extract the success criteria from a user's research request.
+
+<request>
+{request}
+</request>
+
+List each explicit requirement the user stated as a short, checkable statement, one requirement per item. Include:
+- the subject, and every aspect, attribute or question the user asked to be covered,
+- constraints (time period, place, language, budget, quantity, format),
+- source requirements (for example scholarly sources, official sites, specific platforms),
+- tone requirements (for example neutral or balanced).
+Use the user's own words where possible. Do NOT add requirements the user did not state and do not invent details.
+If the request is very short, return only what it actually says (for example just the subject).
+Return at most 12 items."""

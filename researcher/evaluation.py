@@ -7,11 +7,13 @@ Works on whatever you have:
 Extras:
   --report outputs/research_report.md    also evaluate an existing report (with --file)
   --write                                with --a2a: write a report locally from the artifact, evaluate it too
+  --answer "text"                        with --a2a: answer the agent's clarifying question on the same task
   --no-llm                               skip LLM judges (programmatic checks only)
   --verify N                             claim verification: fetch the cited pages of N sampled findings,
                                          check each claim against its page (LLM verdict, lexical if --no-llm)
-  --config my_query.json                 {"query": "...", "criteria": [...], "preferred_domains": [...]}
-                                         (preferred_domains optional; omit it if the user asked for no particular sources)
+  --config my_query.json                 optional: {"query": "...", "criteria": [...], "preferred_domains": [...]}
+                                         Without "criteria", they are derived automatically from the query (LLM),
+                                         so the brief check works for any query. preferred_domains is optional.
 
 What is checked
   schema    artifact matches the Finding/ResearchOutput contract
@@ -41,7 +43,7 @@ from pydantic import BaseModel, Field, ValidationError
 from source_policy import SCHOLARLY_DOMAINS
 from prompt import (
     BRIEF_CRITERIA_PROMPT, BRIEF_HALLUCINATION_PROMPT,
-    REPORT_COVERAGE_PROMPT, FAITHFULNESS_PROMPT, CLAIM_VERIFY_PROMPT,
+    REPORT_COVERAGE_PROMPT, FAITHFULNESS_PROMPT, CLAIM_VERIFY_PROMPT, CRITERIA_EXTRACT_PROMPT,
 )
 
 load_dotenv()
@@ -88,6 +90,10 @@ class CriterionEvaluation(BaseModel):
 class NoAssumptionsEvaluation(BaseModel):
     reasoning: str = Field(description="Which details (if any) were not in the user's request.")
     no_assumptions: bool = Field(description="True (pass) if the brief adds no unwarranted assumptions.")
+
+
+class CriteriaList(BaseModel):
+    criteria: List[str] = Field(description="Short, checkable requirements the user stated. Nothing the user did not say.")
 
 
 class FaithfulnessEvaluation(BaseModel):
@@ -403,7 +409,7 @@ def verify_claims(out: dict, n: int = 15, use_llm: bool = True, seed: int = 0) -
 
 # ===== 5. COMBINED =====
 
-def evaluate_output(out: dict, criteria: List[str], report: Optional[str] = None,
+def evaluate_output(out: dict, criteria: Optional[List[str]], report: Optional[str] = None,
                     raw_notes: Optional[List[str]] = None, preferred_domains: Optional[List[str]] = None,
                     required_items: Optional[List[str]] = None, use_llm: bool = True,
                     verify_n: int = 0) -> dict:
@@ -414,14 +420,14 @@ def evaluate_output(out: dict, criteria: List[str], report: Optional[str] = None
     res["findings"] = evaluate_findings(out, raw_notes, preferred_domains)
     if verify_n:
         res["claim_verification"] = verify_claims(out, verify_n, use_llm)
-    if use_llm:
+    if use_llm and criteria:
         res["brief"] = {
             "criteria": evaluate_brief_criteria(out["objective"], criteria),
             "hallucination": evaluate_brief_hallucination(out["objective"], criteria),
         }
     if report:
         res["report"] = {"citations": evaluate_report_citations(report, out)}
-        if use_llm:
+        if use_llm and (required_items or criteria):
             res["report"]["coverage"] = evaluate_report_coverage(report, required_items or criteria)
             res["report"]["faithfulness"] = evaluate_faithfulness(report, out)
     return res
@@ -429,8 +435,9 @@ def evaluate_output(out: dict, criteria: List[str], report: Optional[str] = None
 
 # ===== 6. SOURCES OF THE ARTIFACT =====
 
-def fetch_via_a2a(query: str, poll_s: int = 5, max_wait_s: int = 1800) -> dict:
-    """Same wire protocol as a2a_chat.py: SendMessage(returnImmediately) + GetTask polling."""
+def fetch_via_a2a(query: str, answers: Optional[List[str]] = None, poll_s: int = 5, max_wait_s: int = 1800) -> dict:
+    """Same wire protocol as a2a_chat.py: SendMessage(returnImmediately) + GetTask polling.
+    If the agent asks a clarifying question (INPUT_REQUIRED), the next item of `answers` is sent on the same task."""
     import httpx
     url = os.getenv("PUBLIC_URL", "http://127.0.0.1:9999").rstrip("/") + "/"
     key = os.getenv("A2A_API_KEY", "").split(",")[0].strip()
@@ -447,22 +454,35 @@ def fetch_via_a2a(query: str, poll_s: int = 5, max_wait_s: int = 1800) -> dict:
             raise RuntimeError(body["error"])
         return body["result"]
 
-    t0, polls = time.time(), 0
+    t0, polls, used = time.time(), 0, 0
+    answers = list(answers or [])
     with httpx.Client(timeout=httpx.Timeout(60.0)) as http:
         task = rpc(http, "SendMessage", {
             "message": {"messageId": str(uuid.uuid4()), "role": "ROLE_USER", "parts": [{"text": query}]},
             "configuration": {"returnImmediately": True},
         })["task"]
-        while task["status"]["state"] in {"TASK_STATE_SUBMITTED", "TASK_STATE_WORKING"}:
-            if time.time() - t0 > max_wait_s:
-                raise TimeoutError("task did not finish")
-            time.sleep(poll_s)
-            polls += 1
-            try:
-                task = rpc(http, "GetTask", {"id": task["id"]})
-                task = task.get("task", task)
-            except Exception as e:  # transient tunnel hiccup
-                print(f"poll failed, retrying: {str(e)[:100]}")
+        while True:
+            while task["status"]["state"] in {"TASK_STATE_SUBMITTED", "TASK_STATE_WORKING"}:
+                if time.time() - t0 > max_wait_s:
+                    raise TimeoutError("task did not finish")
+                time.sleep(poll_s)
+                polls += 1
+                try:
+                    task = rpc(http, "GetTask", {"id": task["id"]})
+                    task = task.get("task", task)
+                except Exception as e:  # transient tunnel hiccup
+                    print(f"poll failed, retrying: {str(e)[:100]}")
+            if task["status"]["state"] == "TASK_STATE_INPUT_REQUIRED" and answers:
+                reply = answers.pop(0)
+                used += 1
+                print(f"Agent asked a question; answering: {reply[:80]}")
+                task = rpc(http, "SendMessage", {
+                    "message": {"messageId": str(uuid.uuid4()), "role": "ROLE_USER", "parts": [{"text": reply}],
+                                "taskId": task["id"], "contextId": task["contextId"]},
+                    "configuration": {"returnImmediately": True},
+                })["task"]
+                continue
+            break
 
     state = task["status"]["state"]
     msg = task["status"].get("message") or {}
@@ -479,7 +499,7 @@ def fetch_via_a2a(query: str, poll_s: int = 5, max_wait_s: int = 1800) -> dict:
             elif part.get("data") is not None:
                 out = part["data"]
     return {"state": state, "elapsed_s": round(time.time() - t0, 1), "polls": polls,
-            "artifact_bytes": size, "status_text": status_text, "output": out}
+            "artifact_bytes": size, "status_text": status_text, "output": out, "clarifications": used}
 
 
 def run_local(query: str) -> dict:
@@ -516,12 +536,26 @@ PREFERRED_DOMAINS = ["pewresearch.org", "britannica.com", "oxfordreference.com",
                      "iep.utm.edu", ".edu", "jstor.org"]
 
 
-def criteria_warning(query_given: bool, config_given: bool, mode_is_file: bool) -> Optional[str]:
-    """--query without --config means the built-in Islam criteria would be applied to the new query."""
-    if query_given and not config_given and not mode_is_file:
-        return ("--query was given without --config, so the brief and report are being scored against the built-in "
-                "Islam criteria. Pass --config my_query.json with this query's own criteria; brief scores are meaningless otherwise.")
-    return None
+def derive_criteria(request: str) -> Optional[List[str]]:
+    """Turn any user request into a checklist of what it explicitly asks for (works for every query)."""
+    ev = _judge(CriteriaList, CRITERIA_EXTRACT_PROMPT.format(request=request))
+    items = [c.strip() for c in (ev.criteria if ev else []) if c.strip()]
+    return items[:12] or None
+
+
+def resolve_criteria(cfg: dict, query_given: Optional[str], answers: List[str], is_file: bool, use_llm: bool):
+    """Where the brief criteria come from: config > derived from the query > built-in example. Returns (criteria, source)."""
+    if cfg.get("criteria"):
+        return cfg["criteria"], "config"
+    if query_given:
+        request = query_given
+        if answers:
+            request += "\nUser's answers to clarifying questions: " + " | ".join(answers)
+        derived = derive_criteria(request) if use_llm else None
+        return derived, ("derived from the query" if derived else "none (needs the LLM judge; rerun without --no-llm)")
+    if is_file:
+        return None, "none (a saved artifact does not contain the original request; pass --query or --config)"
+    return CRITERIA, "built-in example (Islam query)"
 
 
 def main():
@@ -536,14 +570,18 @@ def main():
     ap.add_argument("--verify", type=int, default=0, metavar="N",
                     help="fetch the cited pages of N sampled findings and check each claim against them")
     ap.add_argument("--query")
+    ap.add_argument("--answer", action="append", default=[],
+                    help="reply to a clarifying question from the agent (repeat for several rounds); --a2a only")
     ap.add_argument("--config")
     ap.add_argument("--out", default="outputs/evaluation.json")
     a = ap.parse_args()
 
     cfg = json.load(open(a.config, encoding="utf-8")) if a.config else {}
-    query = a.query or cfg.get("query", QUERY)
-    criteria = cfg.get("criteria", CRITERIA)
-    preferred = cfg.get("preferred_domains", None if a.config else PREFERRED_DOMAINS)
+    query_given = a.query or cfg.get("query")
+    query = query_given or QUERY
+    criteria, criteria_source = resolve_criteria(cfg, query_given, a.answer, bool(a.file), not a.no_llm)
+    preferred = cfg.get("preferred_domains") or (PREFERRED_DOMAINS if criteria_source.startswith("built-in") else None)
+    print(f"Brief criteria: {criteria_source}")
 
     report, raw_notes, extra = None, None, {}
     if a.file:
@@ -551,12 +589,14 @@ def main():
         if a.report:
             report = open(a.report, encoding="utf-8").read()
     elif a.a2a:
-        r = fetch_via_a2a(query)
-        extra["a2a"] = {k: r[k] for k in ("state", "elapsed_s", "polls", "artifact_bytes")}
+        r = fetch_via_a2a(query, a.answer)
+        extra["a2a"] = {k: r[k] for k in ("state", "elapsed_s", "polls", "artifact_bytes", "clarifications")}
         if r["state"] != "TASK_STATE_COMPLETED" or r["output"] is None:
             extra["a2a"]["status_text"] = r["status_text"][:500]
             _save(a.out, extra)
-            raise SystemExit(f"A2A task ended in {r['state']}: {r['status_text'][:300]}")
+            hint = ("\nRe-run with --answer \"your reply\" to answer the question automatically."
+                    if r["state"] == "TASK_STATE_INPUT_REQUIRED" else "")
+            raise SystemExit(f"A2A task ended in {r['state']}: {r['status_text'][:300]}{hint}")
         out = r["output"]
         os.makedirs("outputs", exist_ok=True)
         json.dump(out, open("outputs/research_output.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
@@ -570,14 +610,10 @@ def main():
         out, report, raw_notes = result["research_output"], result.get("final_report"), result.get("raw_notes", [])
         extra["run"] = {"elapsed_s": round(time.time() - t0, 1)}
 
-    warn = criteria_warning(bool(a.query), bool(a.config), bool(a.file))
-    if warn:
-        print("WARNING: " + warn)
     res = evaluate_output(out, criteria, report=report, raw_notes=raw_notes,
                           preferred_domains=preferred, use_llm=not a.no_llm, verify_n=a.verify)
     res.update(extra)
-    if warn:
-        res["warning"] = warn
+    res["criteria_used"] = {"source": criteria_source, "criteria": criteria}
     _save(a.out, res)
     print(json.dumps(res, indent=2, ensure_ascii=False))
 

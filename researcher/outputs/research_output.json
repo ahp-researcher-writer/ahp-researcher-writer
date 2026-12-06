@@ -1,373 +1,301 @@
 {
-  "objective": "I’d like a general, well-sourced overview of Egyptian nuclear scientist Samira Moussa. Please cover her life and education, scientific career and contributions to nuclear science, the historical and Egyptian context in which she worked, her public role and influence, her death and the reliability of accounts about its circumstances, and her legacy in science and women’s participation in STEM. I haven’t specified a preferred length, format, or source type, so use your judgment; prioritize reliable primary or institutional sources where available, and distinguish documented facts from disputed or uncertain claims.",
+  "objective": "For adults with overweight or obesity, how do time-restricted eating and alternate-day fasting compare with continuous daily calorie restriction over 3–12 months? For each approach, assess typical weight loss; effects on blood glucose or glycemic control, insulin resistance, and blood pressure; adherence and dropout; reported side effects and other safety concerns; and which groups should avoid the approach or use it only with medical supervision. Prioritize systematic reviews, meta-analyses, and randomized controlled trials published since 2015, linking to original studies or official journal publications where available. Note where evidence is weak, inconsistent, or limited, and consider relevant differences in study design, fasting or restriction protocols, and participant populations when interpreting results. Present the approaches neutrally and do not recommend one over another.",
   "findings": [
     {
-      "claim": "Samira Moussa’s dates are given as 3 March 1917–5 August 1952 by the Egyptian State Information Service (SIS).",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "In a 12-month randomized controlled trial, adults with obesity were assigned to early TRE—eating between 8:00 a.m. and 4:00 p.m.—combined with intentional calorie restriction, or to calorie restriction alone. Both groups were instructed to consume 1,500–1,800 kcal/day for men and 1,200–1,500 kcal/day for women.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+      "source_title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss: https://pubmed.ncbi.nlm.nih.gov/35443107",
       "note": ""
     },
     {
-      "claim": "SIS identifies Moussa as the first Egyptian nuclear scientist, the first woman to work at Cairo University, and “Miss Curie of East,” in reference to Marie Curie.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "Of the 139 participants randomized in the 12-month trial of calorie restriction with or without TRE, 118 (84.9%) completed the 12-month follow-up.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+      "source_title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss: https://pubmed.ncbi.nlm.nih.gov/35443107",
       "note": ""
     },
     {
-      "claim": "SIS says Dr. Moustafa Mousharafa, the first dean of the faculty, believed in Moussa and helped her become a lecturer; it says she later became the first assistant professor at the faculty, the first woman to hold a university post, and the first to obtain a PhD in atomic radiation.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "At 12 months, mean weight loss in the TRE-plus-calorie-restriction group was 8.0 kg (95% CI, −9.6 to −6.4), compared with 6.3 kg (95% CI, −7.8 to −4.7) in the daily-calorie-restriction group. The between-group difference was not statistically significant (net difference, −1.8 kg; 95% CI, −4.0 to 0.4; P = 0.11).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+      "source_title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss: https://pubmed.ncbi.nlm.nih.gov/35443107",
       "note": ""
     },
     {
-      "claim": "SIS says that one of Moussa’s professors at Bedford University wrote in a scientific report to Cairo University that her experiments “may change the face of humanity.”",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "In a description of Liu and colleagues’ 12-month trial, early TRE consisted of consuming all food between 8:00 a.m. and 4:00 p.m.; both the TRE and daily CR groups lost a similar amount of weight, about 7% to 9% from baseline.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — XML: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
       "note": ""
     },
     {
-      "claim": "The Community Service Association (CSA) account says Moussa attended primary and secondary school and achieved grades that would have permitted her to study engineering, but insisted on joining the Faculty of Sciences at Cairo University.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "A systematic review of TRE with calorie restriction lists Liu’s 12-month trial as an RCT in patients with obesity: 139 participants, an 8-hour early TRE window plus calorie restriction versus calorie restriction alone, and prescribed calorie intakes of 1,500–1,800 kcal/day for men and 1,200–1,500 kcal/day for women. The table reports baseline mean BMI of 31.9 ± 9.1, 71 men and 68 women, mean weight of 88.2 ± 11.6 kg, fat mass of 33.1 ± 6.8 kg, lean mass of 51.0 ± 8.5 kg, systolic blood pressure of 125.0 ± 12.1 mmHg, diastolic blood pressure of 73.8 ± 9.5 mmHg, and fasting glucose of 91.5 ± 14.4.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10630127",
+      "source_title": "Time-restricted eating with calorie restriction on weight loss and cardiometabolic risk: a systematic review and meta-analysis: https://pmc.ncbi.nlm.nih.gov/articles/PMC10630127",
       "note": ""
     },
     {
-      "claim": "CSA says Moussa graduated in 1939 with a BSc in Radiology with First Class Honors after researching the effects of X-ray radiation on various materials.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "A 12-month RCT registered as NCT04692532 compared TRE without calorie counting, CR with calorie counting, and a control condition.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — XML: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
       "note": ""
     },
     {
-      "claim": "CSA says Dr. Moustafa Mousharafa, the first dean of the faculty, saw great promise in Moussa and helped her become a lecturer.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "In that 12-month RCT, both the 8-hour TRE strategy without calorie counting and the CR strategy with calorie counting produced greater weight loss than the no-intervention control; the difference between TRE and CR was not statistically significant. Participants in both active interventions had moderately high adherence and decreased energy intake to a meaningful level. No serious adverse events were detected in any group.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — XML: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
       "note": ""
     },
     {
-      "claim": "CSA says Moussa was sent to the UK in the mid-1940s to finish her PhD.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "A report comparing TRE-plus-energy-restriction trials states that Liu and colleagues found similar 12-month weight reductions with 8-hour TRE plus calorie counting (9%) and daily CR (7%) in 139 adults with obesity.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
       "note": ""
     },
     {
-      "claim": "The Egyptian news source SEE News says Moussa was born in Gharbia on 3 March 1917, lost her mother to cancer at a young age, and later moved to Cairo with her father, where she completed her education.",
-      "source_url": "https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
-      "source_title": "SEE News, “Remembering Egypt’s Nuclear Scientist Samira Moussa”: https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
+      "claim": "The same report states that Peeke and colleagues found similar weight reductions after two months with 10-hour TRE plus energy restriction (8%) and daily CR (7%).",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
       "note": ""
     },
     {
-      "claim": "SEE News says Moussa graduated from Cairo University with a BSc in Radiology with First Class Honors in 1939.",
-      "source_url": "https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
-      "source_title": "SEE News, “Remembering Egypt’s Nuclear Scientist Samira Moussa”: https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
+      "claim": "Few long-term trials have evaluated TRE for weight loss, and the Liu trial did not examine TRE alone: it combined early TRE with intentional calorie restriction.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — XML: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
       "note": ""
     },
     {
-      "claim": "*Physics Today* says Moussa was in the United States on a Fulbright scholarship.",
-      "source_url": "https://physicstoday.aip.org/news/sameera-moussa-1917-52",
-      "source_title": "American Institute of Physics, *Physics Today*, “Sameera Moussa (1917–52)”: https://physicstoday.aip.org/news/sameera-moussa-1917-52",
+      "claim": "A systematic review and meta-analysis of controlled studies included adults assigned to daily TRE with a fasting window of 14–18 hours/day, with or without energy restriction, for 4–14 weeks; both randomized and non-randomized designs were included.",
+      "source_url": "https://link.springer.com/article/10.1007/s11154-023-09853-x",
+      "source_title": "Circadian alignment of food intake and glycaemic control by time-restricted eating: A systematic review and meta-analysis: https://link.springer.com/article/10.1007/s11154-023-09853-x",
       "note": ""
     },
     {
-      "claim": "Wikipedia identifies her as Sameera Moussa or Samira Musa Ali (Arabic: سميرة موسى), an Egyptian atomic scientist and physicist, and describes her as the first female Egyptian nuclear physicist.",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
+      "claim": "That review and meta-analysis found that TRE windows of 6–10 hours/day, used for 5–14 weeks, were sufficient to improve glycemic parameters in subjects with overweight, obesity, or type 2 diabetes. Fasting insulin and HbA1c were significantly reduced in TRE groups versus controls, regardless of whether the regimen also restricted calories or allowed ad libitum intake.",
+      "source_url": "https://link.springer.com/article/10.1007/s11154-023-09853-x",
+      "source_title": "Circadian alignment of food intake and glycaemic control by time-restricted eating: A systematic review and meta-analysis: https://link.springer.com/article/10.1007/s11154-023-09853-x",
       "note": ""
     },
     {
-      "claim": "Wikipedia says Moussa held a doctorate in atomic radiation.",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
+      "claim": "The same review and meta-analysis suggested that timing of food intake is important and that early TRE may have greater metabolic benefits than late TRE, at least for fasting glucose in subjects with overweight or obesity. Significant fasting-glucose reductions were reported only in studies following early TRE, with breakfast before 9 a.m. or dinner before 4 p.m.",
+      "source_url": "https://link.springer.com/article/10.1007/s11154-023-09853-x",
+      "source_title": "Circadian alignment of food intake and glycaemic control by time-restricted eating: A systematic review and meta-analysis: https://link.springer.com/article/10.1007/s11154-023-09853-x",
       "note": ""
     },
     {
-      "claim": "The Women’s Committee of the National Council of Resistance of Iran (WNCRI) says Moussa was mentored by Dr. Moustafa Mousharafa, became the first female assistant professor at Cairo University, and later earned a PhD in atomic radiation.",
-      "source_url": "https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
-      "source_title": "Women’s Committee of the National Council of Resistance of Iran, “Sameera Moussa: Egypt’s Trailblazer of Atomic Science and Peace”: https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
+      "claim": "A 2024 systematic review and network meta-analysis searched PubMed, Embase, Web of Science, and Cochrane CENTRAL through January 15, 2024, for RCTs of ADF, short-term fasting, TRE, and continuous energy restriction. Body weight was the primary outcome; secondary outcomes included BMI, fat mass, lean mass, waist circumference, fasting glucose, HOMA-IR, and adverse events.",
+      "source_url": "https://link.springer.com/article/10.1186/s12966-024-01657-9",
+      "source_title": "Comparing caloric restriction regimens for effective weight management in adults: a systematic review and network meta-analysis: https://link.springer.com/article/10.1186/s12966-024-01657-9",
       "note": ""
     },
     {
-      "claim": "WNCRI describes the PhD as a rare accomplishment for women globally at that time.",
-      "source_url": "https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
-      "source_title": "Women’s Committee of the National Council of Resistance of Iran, “Sameera Moussa: Egypt’s Trailblazer of Atomic Science and Peace”: https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
+      "claim": "The 2024 network meta-analysis defined TRE as consuming food within a daily window of less than 12 hours.",
+      "source_url": "https://link.springer.com/article/10.1186/s12966-024-01657-9",
+      "source_title": "Comparing caloric restriction regimens for effective weight management in adults: a systematic review and network meta-analysis: https://link.springer.com/article/10.1186/s12966-024-01657-9",
       "note": ""
     },
     {
-      "claim": "SIS describes Moussa as an Egyptian nuclear scientist with a doctorate in atomic radiation who worked to make the medical use of nuclear technology affordable to all.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "The same network meta-analysis defined continuous energy restriction as reducing daily energy intake by 20%–30% from daily requirements; short-term fasting as limiting daily energy intake to approximately 25% on two or three consecutive or non-consecutive days per week; and ADF as consuming 20%–30% of daily energy needs on fasting days and 100% of daily energy needs or eating ad libitum on non-fasting days.",
+      "source_url": "https://link.springer.com/article/10.1186/s12966-024-01657-9",
+      "source_title": "Comparing caloric restriction regimens for effective weight management in adults: a systematic review and network meta-analysis: https://link.springer.com/article/10.1186/s12966-024-01657-9",
       "note": ""
     },
     {
-      "claim": "SIS says Moussa believed in “Atoms for Peace” and is quoted as saying, “I’ll make nuclear treatment as available and as cheap as Aspirin.”",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "The 12-month Liu trial was conducted in adults with obesity and compared early 8-hour TRE plus intentional CR with CR alone; it therefore assessed whether adding meal timing to prescribed calorie restriction changed outcomes, rather than TRE alone.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+      "source_title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss: https://pubmed.ncbi.nlm.nih.gov/35443107",
       "note": ""
     },
     {
-      "claim": "SIS says Moussa worked hard toward that aim and, throughout her intensive research, came up with a “historic equation” that would help break the atoms of cheap metals such as copper.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "Caveat: The reported TRE glycemic findings come from studies lasting weeks, while the direct head-to-head trial described above lasted 12 months and combined TRE with calorie restriction.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+      "source_title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss: https://pubmed.ncbi.nlm.nih.gov/35443107",
       "note": ""
     },
     {
-      "claim": "SIS says that one of Moussa’s professors at Bedford University wrote in a scientific report to Cairo University that her scientific experiments “may change the face of humanity.”",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "In a 12-month randomized clinical trial of 100 metabolically healthy adults with obesity, ADF participants consumed 25% of energy needs on “fast days” and 125% on alternating “feast days”; the CR group consumed 75% of energy needs each day.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "CSA says Moussa’s research in the UK included an equation for breaking the atoms of inexpensive metals such as copper, which it says had a lasting impact on medical applications of nuclear technology by making X-rays more affordable.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "Among the 100 participants in that ADF trial, 86 were women and 14 were men; mean age was 44 years.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/28459931",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults: A Randomized Clinical Trial — PubMed: https://pubmed.ncbi.nlm.nih.gov/28459931",
       "note": ""
     },
     {
-      "claim": "CSA says one of Moussa’s aims was to make nuclear treatments of cancer accessible and affordable.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "Mean weight loss in the ADF and daily CR groups was similar at month 6: −6.8% (95% CI, −9.1% to −4.5%) with ADF and −6.8% (95% CI, −9.1% to −4.6%) with CR. At month 12, mean weight loss was −6.0% (95% CI, −8.5% to −3.6%) with ADF and −5.3% (95% CI, −7.6% to −3.0%) with CR.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "SEE News says Moussa developed an equation for breaking the atoms of inexpensive metals such as copper and says this had a lasting impact on medical applications of nuclear technology by making X-rays more affordable.",
-      "source_url": "https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
-      "source_title": "SEE News, “Remembering Egypt’s Nuclear Scientist Samira Moussa”: https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
+      "claim": "In the ADF trial, 69 of the 100 participants assigned to diet or control groups completed the study.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "Wikipedia quotes Moussa as wishing “for nuclear treatment of cancer to be as available and as cheap as Aspirin.”",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
+      "claim": "Dropout was highest in the ADF group: 13 of 34 participants (38%), compared with 10 of 35 (29%) in the daily CR group and 8 of 31 (26%) in the control group.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "Wikipedia says Moussa worked to break the atoms of cheap metals such as copper and that this was described as “paving the way for a cheap nuclear bomb.”",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
+      "claim": "More participants in the ADF group than in the daily CR group withdrew because of difficulty adhering to the diet; more ADF participants also withdrew because of dissatisfaction with the diet.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "Wikipedia says Moussa began writing an article on the work of Muhammad ibn Musa al-Khwarizmi in founding algebra, inspired by earlier Muslim scientists, including her teacher Dr. Moustafa Mashrafa.",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
+      "claim": "Participants assigned to ADF ate more than prescribed on fast days and less than prescribed on feast days, while participants assigned to daily CR generally met their prescribed energy goals.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/28459931",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults: A Randomized Clinical Trial — PubMed: https://pubmed.ncbi.nlm.nih.gov/28459931",
       "note": ""
     },
     {
-      "claim": "Wikipedia says Moussa authored multiple articles.",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
+      "claim": "In the ADF trial, there were no significant differences between the intervention groups in blood pressure, heart rate, triglycerides, fasting glucose, fasting insulin, insulin resistance, C-reactive protein, or homocysteine concentrations at month 6 or month 12.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/28459931",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults: A Randomized Clinical Trial — PubMed: https://pubmed.ncbi.nlm.nih.gov/28459931",
       "note": ""
     },
     {
-      "claim": "WNCRI says Moussa passionately volunteered to help treat cancer patients, driven by her mother’s battle with the disease.",
-      "source_url": "https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
-      "source_title": "Women’s Committee of the National Council of Resistance of Iran, “Sameera Moussa: Egypt’s Trailblazer of Atomic Science and Peace”: https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
+      "claim": "In the ADF trial, mean HDL cholesterol increased by 6.2 mg/dL at month 6 relative to daily CR (95% CI, 0.1–12.4 mg/dL), but the difference was not present at month 12 (1.0 mg/dL; 95% CI, −5.9 to 7.8 mg/dL). Mean LDL cholesterol was significantly elevated by month 12 among participants in the ADF group; the reported excerpt does not give the size of that increase.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/28459931",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults: A Randomized Clinical Trial — PubMed: https://pubmed.ncbi.nlm.nih.gov/28459931",
       "note": ""
     },
     {
-      "claim": "SIS says Moussa volunteered to help treat cancer patients in various hospitals, especially because her mother had gone through a fierce battle against the disease.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "A secondary analysis examined 43 insulin-resistant participants from the 12-month ADF trial. It reported that weight loss relative to controls was not different between ADF (−8 ± 2%) and CR (−6 ± 1%) by month 12 (P < 0.0001), and that fat mass and BMI decreased similarly with ADF and CR.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
+      "source_title": "Differential effects of alternate day fasting versus daily calorie restriction on insulin resistance — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
       "note": ""
     },
     {
-      "claim": "SIS says Moussa organized the Atomic Energy for Peace Conference and sponsored a call for an international conference under the banner “Atoms for Peace,” to which many prominent scientists were invited.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "In that secondary analysis of insulin-resistant participants, ADF produced greater reductions in fasting insulin (−52 ± 9%) and HOMA-IR (−53 ± 9%) at month 12 than CR (−14 ± 9% and −17 ± 11%, respectively; P < 0.05).",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
+      "source_title": "Differential effects of alternate day fasting versus daily calorie restriction on insulin resistance — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
       "note": ""
     },
     {
-      "claim": "SIS says the conference made recommendations for establishing a committee to protect against nuclear hazards, and that Moussa strongly advocated for this committee.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "Caveat: The insulin and HOMA-IR findings are from a secondary analysis of 43 insulin-resistant participants, whereas the main 100-participant trial found no significant between-group differences in fasting insulin or insulin resistance.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
+      "source_title": "Differential effects of alternate day fasting versus daily calorie restriction on insulin resistance — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC7138754",
       "note": ""
     },
     {
-      "claim": "CSA says Moussa was deeply concerned about developments in atomic weapons and organized the Atomic Energy for Peace Conference.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "Caveat: The main ADF trial enrolled metabolically healthy adults with obesity and was predominantly female; its findings do not establish effects in every adult population with overweight or obesity.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "CSA says Moussa issued a call to the international community under the slogan “Atoms for Peace.”",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "In the 12-month Liu trial, both study groups followed calorie-restricted diets; the comparison was early TRE plus CR versus CR alone. Mean weight loss was 8.0 kg with TRE plus CR and 6.3 kg with CR alone, and the difference was not statistically significant.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+      "source_title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss: https://pubmed.ncbi.nlm.nih.gov/35443107",
       "note": ""
     },
     {
-      "claim": "CSA says the “Atoms for Peace” slogan was later adopted by President Dwight Eisenhower in a 1953 speech.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "In the 12-month ADF trial, daily CR involved consuming 75% of energy needs every day. Weight loss was similar to ADF at both six months (−6.8% in each group) and 12 months (−5.3% with CR versus −6.0% with ADF).",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "CSA says Eisenhower’s speech created ideological foundations for organizations such as the International Atomic Energy Agency and the Treaty on the Non-Proliferation of Nuclear Weapons, which it describes as aiming to promote peaceful uses of nuclear energy and achieve nuclear disarmament.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "A 2024 systematic review and network meta-analysis included RCTs comparing ADF, short-term fasting, TRE, and continuous energy restriction, with weight as the primary outcome and fasting glucose and HOMA-IR among the secondary outcomes.",
+      "source_url": "https://link.springer.com/article/10.1186/s12966-024-01657-9",
+      "source_title": "Comparing caloric restriction regimens for effective weight management in adults: a systematic review and network meta-analysis: https://link.springer.com/article/10.1186/s12966-024-01657-9",
       "note": ""
     },
     {
-      "claim": "CSA says one recommendation of the conference Moussa organized was the creation of committees and advisory councils to oversee the nuclear industry and protect against nuclear safety hazards such as the use of atomic weapons.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
+      "claim": "A systematic review of TRE-plus-calorie-restriction trials reports that 12-month early TRE plus CR and daily CR produced similar weight reductions, and that a two-month 10-hour TRE-plus-energy-restriction trial and daily CR also produced similar weight reductions.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144",
       "note": ""
     },
     {
-      "claim": "*Physics Today* says Moussa organized the Atomic Energy for Peace Conference.",
-      "source_url": "https://physicstoday.aip.org/news/sameera-moussa-1917-52",
-      "source_title": "American Institute of Physics, *Physics Today*, “Sameera Moussa (1917–52)”: https://physicstoday.aip.org/news/sameera-moussa-1917-52",
+      "claim": "Caveat: The available direct comparisons used different protocols, including early 8-hour TRE plus prescribed CR, 10-hour TRE plus energy restriction, and modified ADF with low-intake and higher-intake days.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/35443107",
+      "source_title": "Calorie Restriction with or without Time-Restricted Eating in Weight Loss: https://pubmed.ncbi.nlm.nih.gov/35443107",
       "note": ""
     },
     {
-      "claim": "*Physics Today* says Moussa became the first noncitizen to visit US atomic facilities while on a Fulbright scholarship, and that the visit caused a security controversy.",
-      "source_url": "https://physicstoday.aip.org/news/sameera-moussa-1917-52",
-      "source_title": "American Institute of Physics, *Physics Today*, “Sameera Moussa (1917–52)”: https://physicstoday.aip.org/news/sameera-moussa-1917-52",
+      "claim": "A 2025 systematic review and network meta-analysis included 56 studies. With high certainty of evidence, modified ADF was the most effective intervention compared with a usual diet for reducing body weight (mean difference −5.18 kg; 95% CI, −7.04 to −3.32), waist circumference (−3.55 cm; 95% CI, −5.66 to −1.45), systolic blood pressure (−7.24 mmHg; 95% CI, −11.90 to −2.58), and diastolic blood pressure (−4.70 mmHg; 95% CI, −8.46 to −0.95).",
+      "source_url": "https://link.springer.com/article/10.1007/s13668-025-00684-7",
+      "source_title": "Intermittent Fasting for the Prevention of Cardiovascular Disease Risks: Systematic Review and Network Meta-Analysis: https://link.springer.com/article/10.1007/s13668-025-00684-7",
       "note": ""
     },
     {
-      "claim": "*Physics Today* says Moussa was offered the opportunity to stay and work in the United States but decided to return to Egypt.",
-      "source_url": "https://physicstoday.aip.org/news/sameera-moussa-1917-52",
-      "source_title": "American Institute of Physics, *Physics Today*, “Sameera Moussa (1917–52)”: https://physicstoday.aip.org/news/sameera-moussa-1917-52",
+      "claim": "The same 2025 review states that, with high certainty, TRE was the most effective intervention compared with usual diet; the reported excerpt does not identify the outcome or provide an estimate for that statement.",
+      "source_url": "https://link.springer.com/article/10.1007/s13668-025-00684-7",
+      "source_title": "Intermittent Fasting for the Prevention of Cardiovascular Disease Risks: Systematic Review and Network Meta-Analysis: https://link.springer.com/article/10.1007/s13668-025-00684-7",
       "note": ""
     },
     {
-      "claim": "WNCRI describes Moussa’s Atomic Energy for Peace Conference as an effort that gathered leading scientists to discuss non-military applications of nuclear energy.",
-      "source_url": "https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
-      "source_title": "Women’s Committee of the National Council of Resistance of Iran, “Sameera Moussa: Egypt’s Trailblazer of Atomic Science and Peace”: https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
+      "claim": "Caveat: The 2025 network meta-analysis reports comparisons with a usual diet, not just direct head-to-head comparisons of fasting protocols with daily CR.",
+      "source_url": "https://link.springer.com/article/10.1007/s13668-025-00684-7",
+      "source_title": "Intermittent Fasting for the Prevention of Cardiovascular Disease Risks: Systematic Review and Network Meta-Analysis: https://link.springer.com/article/10.1007/s13668-025-00684-7",
       "note": ""
     },
     {
-      "claim": "WNCRI says Moussa advocated for the creation of international safeguards against nuclear threats.",
-      "source_url": "https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
-      "source_title": "Women’s Committee of the National Council of Resistance of Iran, “Sameera Moussa: Egypt’s Trailblazer of Atomic Science and Peace”: https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
+      "claim": "A 12-month RCT of TRE without calorie counting detected no serious adverse events in any group.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
+      "source_title": "Time-Restricted Eating Without Calorie Counting for Weight Loss in a Racially Diverse Population — XML: https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144?report=xml",
       "note": ""
     },
     {
-      "claim": "SIS describes Moussa as the first woman to work at Cairo University and the first woman to hold a university post there.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "The available ADF trial excerpts report higher dropout with ADF than daily CR and withdrawals related to difficulty adhering to or dissatisfaction with ADF.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
+      "source_title": "Effect of Alternate-Day Fasting on Weight Loss, Weight Maintenance, and Cardioprotection Among Metabolically Healthy Obese Adults — full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680777",
       "note": ""
     },
     {
-      "claim": "SEE News describes Moussa as the first woman to work and hold a post at Cairo University and the first to obtain a PhD in atomic radiation.",
-      "source_url": "https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
-      "source_title": "SEE News, “Remembering Egypt’s Nuclear Scientist Samira Moussa”: https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
+      "claim": "A clinical review of intermittent fasting in people with diabetes recommends healthcare-practitioner guidance, with attention to medication adjustment, frequency of glucose monitoring, and fluid intake. The review states that most of its recommendations are based on the authors’ clinical experience.",
+      "source_url": "https://www.mdpi.com/2072-6643/11/4/873",
+      "source_title": "Clinical Management of Intermittent Fasting in Patients with Diabetes Mellitus: https://www.mdpi.com/2072-6643/11/4/873",
       "note": ""
     },
     {
-      "claim": "WNCRI describes Moussa as the first female assistant professor at Cairo University.",
-      "source_url": "https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
-      "source_title": "Women’s Committee of the National Council of Resistance of Iran, “Sameera Moussa: Egypt’s Trailblazer of Atomic Science and Peace”: https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
+      "claim": "The diabetes-management review identifies pregnant and lactating women, young children, adults of advanced age, frail older adults, people with immunodeficiencies (including solid-organ transplant recipients taking medical immunosuppression), people with eating disorders, and people with dementia as populations with unique risks who should be dissuaded from intermittent fasting.",
+      "source_url": "https://www.mdpi.com/2072-6643/11/4/873",
+      "source_title": "Clinical Management of Intermittent Fasting in Patients with Diabetes Mellitus: https://www.mdpi.com/2072-6643/11/4/873",
       "note": ""
     },
     {
-      "claim": "SIS gives Moussa’s death date as 5 August 1952.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
+      "claim": "The same review discusses safety and efficacy issues involving diabetes treatments during fasting and proposes expert-based guidance for people with type 1 or type 2 diabetes who are interested in intermittent fasting.",
+      "source_url": "https://www.mdpi.com/2072-6643/11/4/873",
+      "source_title": "Clinical Management of Intermittent Fasting in Patients with Diabetes Mellitus: https://www.mdpi.com/2072-6643/11/4/873",
       "note": ""
     },
     {
-      "claim": "*Physics Today* says Moussa died in California on 5 August 1952 in a car accident.",
-      "source_url": "https://physicstoday.aip.org/news/sameera-moussa-1917-52",
-      "source_title": "American Institute of Physics, *Physics Today*, “Sameera Moussa (1917–52)”: https://physicstoday.aip.org/news/sameera-moussa-1917-52",
+      "claim": "A 2026 narrative review states that intermittent fasting is contraindicated in pregnancy, lactation, children and adolescents, people with a history of eating disorder, and people with active malnutrition.",
+      "source_url": "https://www.mdpi.com/1467-3045/48/10/1008",
+      "source_title": "Metformin, SGLT2 Inhibitors, and Intermittent Fasting: Convergent Pathways to Healthspan Extension, Cardiovascular Longevity, and Cancer Prevention—A Narrative Review: https://www.mdpi.com/1467-3045/48/10/1008",
       "note": ""
     },
     {
-      "claim": "Bibliotheca Alexandrina quotes a report attributed to the spokesperson for the Egyptian Embassy in Washington, DC, saying that “Ms. Samira Moussa; an Egyptian student who has recently completed her studies at the American Oakridge University in Tennessee, has been killed in a car accident.” The article attributes the notice to the Egyptian newspaper *Al-Misri*, dated 19 August 1952.",
-      "source_url": "https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
-      "source_title": "Bibliotheca Alexandrina, “Samira Moussa; the Unfulfilled Dream”: https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
+      "claim": "The same 2026 review states that medication adjustment is mandatory for insulin-treated diabetes and that fasting during Ramadan in tropical climates adds risk of dehydration and acute kidney injury. It describes intermittent fasting as requiring monitoring rather than being a self-directed lifestyle experiment when comorbidities or polypharmacy are present.",
+      "source_url": "https://www.mdpi.com/1467-3045/48/10/1008",
+      "source_title": "Metformin, SGLT2 Inhibitors, and Intermittent Fasting: Convergent Pathways to Healthspan Extension, Cardiovascular Longevity, and Cancer Prevention—A Narrative Review: https://www.mdpi.com/1467-3045/48/10/1008",
       "note": ""
     },
     {
-      "claim": "Bibliotheca Alexandrina says Moussa planned to return to Egypt and was invited to visit a nuclear plant in California a few days before her planned return.",
-      "source_url": "https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
-      "source_title": "Bibliotheca Alexandrina, “Samira Moussa; the Unfulfilled Dream”: https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
+      "claim": "A second 2026 narrative review identifies current or historical eating disorders, pregnancy and lactation, frailty or underweight status, insulin-treated diabetes because of hypoglycemia risk, significant hepatic or renal impairment, and medications requiring consistent food intake as circumstances in which intermittent or prolonged fasting is contraindicated or requires specialist supervision.",
+      "source_url": "https://www.mdpi.com/1648-9144/62/8/1513",
+      "source_title": "Beyond Diabetes: Continuous Glucose Monitoring as a Candidate Precision Tool for Cardiovascular Prevention and Healthy Longevity—A Hypothesis-Generating Narrative Review: https://www.mdpi.com/1648-9144/62/8/1513",
       "note": ""
     },
     {
-      "claim": "Bibliotheca Alexandrina says a car was sent for Moussa, that another car appeared on a high cliff road and pushed her car off the cliff, and that she died soon after on 5 August 1952.",
-      "source_url": "https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
-      "source_title": "Bibliotheca Alexandrina, “Samira Moussa; the Unfulfilled Dream”: https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
+      "claim": "The same 2026 narrative review states that fasting has been identified as a risk factor for disordered eating and orthorexia, and that potential adverse psychological or physiological effects have not been systematically studied in apparently healthy people pursuing fasting for longevity rather than for an established medical indication.",
+      "source_url": "https://www.mdpi.com/1648-9144/62/8/1513",
+      "source_title": "Beyond Diabetes: Continuous Glucose Monitoring as a Candidate Precision Tool for Cardiovascular Prevention and Healthy Longevity—A Hypothesis-Generating Narrative Review: https://www.mdpi.com/1648-9144/62/8/1513",
       "note": ""
     },
     {
-      "claim": "Bibliotheca Alexandrina says the driver managed to escape and was never found.",
-      "source_url": "https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
-      "source_title": "Bibliotheca Alexandrina, “Samira Moussa; the Unfulfilled Dream”: https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
-      "note": ""
-    },
-    {
-      "claim": "Bibliotheca Alexandrina says investigations revealed that the nuclear plant she was going to visit had never invited her.",
-      "source_url": "https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
-      "source_title": "Bibliotheca Alexandrina, “Samira Moussa; the Unfulfilled Dream”: https://www.bibalex.org/SCIplanet/en/Article/Details.aspx?id=13677",
-      "note": ""
-    },
-    {
-      "claim": "The website Utterly Interesting says that on 5 August 1952 Moussa accepted a dinner invitation in California, that a car was sent to collect her, and that as it travelled along the Pacific Coast Highway it veered off the road and fell more than 40 feet down a cliff, killing her instantly.",
-      "source_url": "https://www.utterlyinteresting.com/post/the-story-of-sameera-moussa-world-renowned-egyptian-nuclear-scientist",
-      "source_title": "Utterly Interesting, “Sameera Moussa: Egypt’s Nuclear Physicist Who Dreamed of Cheaper Cancer Treatment”: https://www.utterlyinteresting.com/post/the-story-of-sameera-moussa-world-renowned-egyptian-nuclear-scientist",
-      "note": ""
-    },
-    {
-      "claim": "Utterly Interesting says the driver reportedly jumped out of the vehicle at the last second and then disappeared, and that the dinner invitation turned out to be fake.",
-      "source_url": "https://www.utterlyinteresting.com/post/the-story-of-sameera-moussa-world-renowned-egyptian-nuclear-scientist",
-      "source_title": "Utterly Interesting, “Sameera Moussa: Egypt’s Nuclear Physicist Who Dreamed of Cheaper Cancer Treatment”: https://www.utterlyinteresting.com/post/the-story-of-sameera-moussa-world-renowned-egyptian-nuclear-scientist",
-      "note": ""
-    },
-    {
-      "claim": "Wikipedia gives a different death date, 15 August 1952.",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "note": ""
-    },
-    {
-      "claim": "Wikipedia says Moussa’s death has been described as a car accident and notes the possibility that a rumor was spread by Egyptian media to establish her death as a conspiracy.",
-      "source_url": "https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "source_title": "Wikipedia, “Sameera Moussa”: https://en.wikipedia.org/wiki/Sameera_Moussa",
-      "note": ""
-    },
-    {
-      "claim": "SIS says Moussa was honored by the Egyptian Army in 1953.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "note": ""
-    },
-    {
-      "claim": "*Physics Today* says Moussa was honored posthumously by the Egyptian Army in 1953.",
-      "source_url": "https://physicstoday.aip.org/news/sameera-moussa-1917-52",
-      "source_title": "American Institute of Physics, *Physics Today*, “Sameera Moussa (1917–52)”: https://physicstoday.aip.org/news/sameera-moussa-1917-52",
-      "note": ""
-    },
-    {
-      "claim": "CSA says that following Moussa’s death in 1953, she was honored by the Egyptian Army and that in 1981 she was awarded the Order of Science and Arts, First Class, by President Anwar Sadat.",
-      "source_url": "https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "source_title": "CSA Reviving Community, “Honoring the Life of Sameera Moussa: Egypt’s First Female Nuclear Scientist (1917-52)”: https://csa-living.org/oasis-blog/honoring-the-life-of-sameera-moussa-egypts-first-female-nuclear-scientist-1917-52",
-      "note": ""
-    },
-    {
-      "claim": "SIS says Moussa received the Order of Science and Arts, First Class, in 1981.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "note": ""
-    },
-    {
-      "claim": "SIS’s description of Moussa as Egypt’s first nuclear scientist and the first woman to work at Cairo University places her in the history of women’s participation in science and university life in Egypt.",
-      "source_url": "https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "source_title": "Egyptian State Information Service, “Samira Moussa (March 3, 1917 - August 5, 1952)”: https://sis.gov.eg/en/egypt/egyptian-figures/samira-moussa",
-      "note": ""
-    },
-    {
-      "claim": "SEE News describes Moussa as the first woman to work and hold a post at Cairo University.",
-      "source_url": "https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
-      "source_title": "SEE News, “Remembering Egypt’s Nuclear Scientist Samira Moussa”: https://see.news/remembering-egypts-nuclear-scientist-samira-moussa",
-      "note": ""
-    },
-    {
-      "claim": "WNCRI describes Moussa’s career and academic achievements as rare for women globally at the time.",
-      "source_url": "https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
-      "source_title": "Women’s Committee of the National Council of Resistance of Iran, “Sameera Moussa: Egypt’s Trailblazer of Atomic Science and Peace”: https://wncri.org/2025/04/21/sameera-moussa-atomic-science",
+      "claim": "Caveat: The cited safety reviews include broader intermittent or prolonged fasting guidance, not only the particular TRE or ADF protocols tested in weight-loss RCTs.",
+      "source_url": "https://www.mdpi.com/2072-6643/11/4/873",
+      "source_title": "Clinical Management of Intermittent Fasting in Patients with Diabetes Mellitus: https://www.mdpi.com/2072-6643/11/4/873",
       "note": ""
     }
   ],
   "open_questions": [],
-  "source_mode": "general"
+  "source_mode": "scholarly"
 }
