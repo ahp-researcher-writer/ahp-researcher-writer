@@ -17,6 +17,7 @@ from langchain_core.messages import HumanMessage
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import tool, InjectedToolArg
 from tavily import TavilyClient
+from usage_tracker import usage_logger
 
 from state_research import Summary
 from prompt import summarize_webpage_prompt
@@ -49,7 +50,9 @@ summarization_model = init_chat_model(
     use_responses_api=True,
     reasoning={"effort": "low"},
     max_retries=3,
+    callbacks=[usage_logger],
 )
+
 tavily_client = TavilyClient()
 
 # Domains never worth citing. Override with the EXCLUDE_DOMAINS env var (comma-separated);

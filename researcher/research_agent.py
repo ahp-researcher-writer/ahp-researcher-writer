@@ -23,6 +23,7 @@ from langchain.chat_models import init_chat_model
 from state_research import (
     ResearcherState, ResearcherOutputState, ClarifyWithUser, ResearchQuestion, SourceMode,
 )
+from usage_tracker import usage_logger
 from source_policy import SCHOLARLY_DOMAINS, heuristic_mode
 from utils import tavily_search, get_today_str, think_tool
 from prompt import (
@@ -50,7 +51,10 @@ def make_model(**kwargs):
            api_key=os.getenv("OPENAI_API_KEY"),
            use_responses_api=True,
            reasoning={"effort": "medium"},
-           max_retries=3
+           max_retries=3,
+           callbacks=[usage_logger],
+          **kwargs,
+
     )
 # model = init_chat_model(
 #     model="gpt-6-luna",
