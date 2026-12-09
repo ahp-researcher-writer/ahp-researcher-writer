@@ -10,6 +10,7 @@ from a2a.server.agent_execution import AgentExecutor, RequestContext
 from a2a.server.events import EventQueue
 from a2a.server.tasks import TaskUpdater
 from a2a.types import Role, TaskState
+from research_history import get_research_history, save_research
 
 
 class ClarificationNeeded(Exception):
@@ -60,17 +61,23 @@ class ResearcherExecutor(AgentExecutor):
         brief = build_brief(context)
 
         try:
+            history = await asyncio.to_thread(get_research_history, task.context_id)
+            history = [entry for entry in history if entry["task_id"] != task.id]
+            print(f"[HISTORY] Context: {task.context_id}")
+            print(f"[HISTORY] Found {len(history)} previous rounds.")
             if os.getenv("A2A_DRY_RUN") == "1":
                 data = {"objective": brief, "findings": [], "open_questions": ["dry run"]}
             else:
                 from research_service import run_research
-                data = await asyncio.to_thread(run_research, brief)
+                data = await asyncio.to_thread(run_research, brief, history)
 
             await updater.add_artifact(
                 parts=[new_text_part(text=json.dumps(data, ensure_ascii=False),
                                      media_type="application/json")],
                 name="research_output",
             )
+            await asyncio.to_thread(save_research, task.context_id, task.id, brief, data)
+            print(f"[HISTORY] Saved research for task {task.id}")
             await updater.update_status(
                 state=TaskState.TASK_STATE_COMPLETED,
                 message=new_text_message("Done"),
