@@ -1,26 +1,106 @@
 {
-  "objective": "What is the Model Context Protocol (MCP) and how is it built?",
+  "objective": "What is modern code review, and what do industry guidelines and research say about doing it well?",
   "findings": [
     {
-      "claim": "MCP connects an LLM application to external context and capabilities. Its core architecture has hosts, clients and servers.",
-      "source_url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
-      "source_title": "MCP architecture overview",
-      "note": "SAMPLE DATA for testing the writer, taken from how the AHP README describes MCP. Replace with real researcher output."
+      "claim": "Modern code review is lightweight, tool-based review of code changes, far less formal than the code inspections of the 1970s and 1980s. A 2013 Microsoft study by Alberto Bacchelli and Christian Bird, which observed, interviewed and surveyed developers and managers and manually classified hundreds of review comments, found that finding defects is still the main motivation for review, but that reviews turn out to be less about defects than developers expect.",
+      "source_url": "https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/",
+      "source_title": "Expectations, Outcomes, and Challenges of Modern Code Review (Bacchelli & Bird, ICSE 2013)"
     },
     {
-      "claim": "MCP servers expose resources, prompts and tools through JSON-RPC, over transports such as stdio and Streamable HTTP.",
-      "source_url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
-      "source_title": "MCP architecture overview",
-      "note": "Same source as above."
+      "claim": "The same Microsoft study found that code review also delivers knowledge transfer, greater team awareness, and alternative solutions to problems. It identified understanding the code and the change as the key challenge for reviewers, and found that most of the ways developers build that understanding are poorly supported by review tools.",
+      "source_url": "https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/",
+      "source_title": "Expectations, Outcomes, and Challenges of Modern Code Review (Bacchelli & Bird, ICSE 2013)"
     },
     {
-      "claim": "The MCP 2026-07-28 release deprecated MCP's sampling feature for new MCP implementations.",
-      "source_url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
-      "source_title": "MCP 2026-07-28 release post",
-      "note": "AHP v1 still reuses MCP's SamplingMessage data shape, pinned to an earlier schema version."
+      "claim": "A 2018 case study of code review at Google (Sadowski, Söderberg, Church, Sipko and Bacchelli, ICSE SEIP) combined 12 interviews, a survey of 44 developers, and review logs for about 9 million reviewed changes to study why Google reviews code, how it does so, and how satisfied developers are.",
+      "source_url": "https://research.google/pubs/modern-code-review-a-case-study-at-google/",
+      "source_title": "Modern Code Review: A Case Study at Google (Sadowski et al., ICSE SEIP 2018)"
+    },
+    {
+      "claim": "Changes reviewed at Google are small: the median change modifies 24 lines, over 35% of changes modify a single file, and about 90% modify fewer than 10 files. The median number of reviewers per change is one, and fewer than 25% of changes have more than one reviewer.",
+      "source_url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4476.pdf",
+      "source_title": "Modern Code Review: A Case Study at Google (full paper, PDF)"
+    },
+    {
+      "claim": "Review at Google is fast. The median end-to-end review latency is under 4 hours, the median wait for first feedback is under an hour for small changes and about 5 hours for very large ones, and about 70% of changes are committed within 24 hours of being sent for review.",
+      "source_url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4476.pdf",
+      "source_title": "Modern Code Review: A Case Study at Google (full paper, PDF)"
+    },
+    {
+      "claim": "Google developers spend on average about 3.2 hours a week reviewing code (median 2.6 hours). In internal surveys 97% of developers were satisfied with Critique, Google's code review tool, and all survey respondents agreed that code review is valuable.",
+      "source_url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4476.pdf",
+      "source_title": "Modern Code Review: A Case Study at Google (full paper, PDF)"
+    },
+    {
+      "claim": "Google's published review guidelines call this their senior principle: a reviewer should approve a change once it definitely improves the overall code health of the system, even if it is not perfect, because there is no perfect code, only better code. A change that clearly makes code health worse should not be accepted except in an emergency.",
+      "source_url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+      "source_title": "Google Engineering Practices: The Standard of Code Review"
+    },
+    {
+      "claim": "Google's guidelines set one business day as the maximum time a reviewer should take to respond to a review request, while advising reviewers not to interrupt focused work. Slow reviews hold up the whole team's features and fixes, make developers frustrated with the review process, and hurt code health by creating pressure to accept weaker changes and discouraging cleanups and refactoring.",
+      "source_url": "https://google.github.io/eng-practices/review/reviewer/speed.html",
+      "source_title": "Google Engineering Practices: Speed of Code Reviews"
+    },
+    {
+      "claim": "Google's guidelines recommend small changes: about 100 lines is usually a reasonable size and 1000 lines is usually too large, and how many files a change touches matters too (200 lines in one file can be fine, spread across 50 files it usually is not). Small changes are reviewed faster and more thoroughly, are less likely to introduce bugs, waste less work if rejected, are easier to merge, and are easier to roll back.",
+      "source_url": "https://google.github.io/eng-practices/review/developer/small-cls.html",
+      "source_title": "Google Engineering Practices: Small CLs"
+    },
+    {
+      "claim": "Google's guidelines list what a reviewer should look at in a change: design, functionality, complexity, tests, naming, comments, style, consistency, documentation, every line of code, the context of the change in the wider system, and good things worth praising.",
+      "source_url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+      "source_title": "Google Engineering Practices: What to Look for in a Code Review"
+    },
+    {
+      "claim": "Google's guidelines say review comments should be courteous and about the code rather than the developer, and should explain why a change is suggested. Reviewers should label how important a comment is, for example 'Nit:' for minor points, 'Optional' or 'Consider' for suggestions and 'FYI' for ideas that need no action in this change, and should ask for clearer code rather than explanations that exist only in the review tool.",
+      "source_url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+      "source_title": "Google Engineering Practices: How to Write Code Review Comments"
+    },
+    {
+      "claim": "Google's guidelines say a change description should start with a short, complete, imperative sentence summarising what the change does, followed by a body explaining the problem, why this approach was chosen, its shortcomings, and background such as bug numbers or benchmark results. The description is a permanent public record that future developers search, and it explains why code exists, which the code itself cannot.",
+      "source_url": "https://google.github.io/eng-practices/review/developer/cl-descriptions.html",
+      "source_title": "Google Engineering Practices: Writing Good CL Descriptions"
+    },
+    {
+      "claim": "Conventional Comments is a format for review comments: a label, optional decorations in parentheses, a colon and a subject, as in '<label> [decorations]: <subject>'. Its labels include praise, nitpick, suggestion, issue, todo, question, thought, chore and note, and decorations such as blocking, non-blocking and if-minor tell the author whether a comment must be resolved before the change is accepted.",
+      "source_url": "https://conventionalcomments.org/",
+      "source_title": "Conventional Comments"
+    },
+    {
+      "claim": "SmartBear recommends reviewing no more than 200 to 400 lines of code at a time, for no more than 60 to 90 minutes, at an inspection rate under 500 lines per hour. It reports that reviews within these limits find 70 to 90% of defects, and links faster inspection rates to a significant drop in defect density.",
+      "source_url": "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/",
+      "source_title": "SmartBear: Best Practices for Code Review",
+      "note": "Vendor-reported figures from a SmartBear study of a Cisco Systems programming team; the page gives no year or sample size."
+    },
+    {
+      "claim": "A 2015 Microsoft study (Bosu, Greiler and Bird, MSR) built a classifier for useful review comments and applied it to about 1.5 million comments from five Microsoft projects. It found that the share of useful comments a reviewer writes rises sharply during their first year at the company and then levels off, and that the more files a change contains, the lower the proportion of comments that are useful to its author.",
+      "source_url": "https://www.microsoft.com/en-us/research/publication/characteristics-of-useful-code-reviews-an-empirical-study-at-microsoft/",
+      "source_title": "Characteristics of Useful Code Reviews: An Empirical Study at Microsoft (Bosu, Greiler & Bird, MSR 2015)"
+    },
+    {
+      "claim": "On GitHub, a reviewer submits a pull request review as one of three decisions: Comment (feedback without approving or blocking), Approve, or Request changes. Repository administrators can require approvals before pull requests are merged, to protect important branches.",
+      "source_url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews",
+      "source_title": "GitHub Docs: About pull request reviews"
+    },
+    {
+      "claim": "A GitHub CODEOWNERS file names the people or teams responsible for parts of a repository and can live in the .github/, root or docs/ directory. Code owners are automatically requested for review when a pull request changes code they own (not while it is a draft), and when required reviews are enabled, a code owner must approve before the pull request can be merged.",
+      "source_url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+      "source_title": "GitHub Docs: About code owners"
+    },
+    {
+      "claim": "DORA's research found that heavyweight change approval, such as change advisory boards or sign-off by senior managers, has a negative impact on software delivery performance, and found no evidence that a more formal, external review process lowers change failure rates. Slow approval leads to larger, less frequent and riskier releases. DORA instead recommends peer review recorded in the development platform, combined with continuous integration, continuous testing and monitoring.",
+      "source_url": "https://dora.dev/capabilities/streamlining-change-approval/",
+      "source_title": "DORA: Streamlining change approval"
+    },
+    {
+      "claim": "In 'Ship / Show / Ask' (martinfowler.com, September 2021), Rouan Wilsenach proposes sorting each change into one of three paths: Ship (commit straight to the main branch without review), Show (open a pull request for feedback but merge it without waiting), or Ask (open a pull request and wait for feedback before merging). He argues that approval should not be a requirement for every pull request to be merged.",
+      "source_url": "https://martinfowler.com/articles/ship-show-ask.html",
+      "source_title": "Ship / Show / Ask (Rouan Wilsenach, martinfowler.com)"
     }
   ],
   "open_questions": [
-    "How many production MCP servers exist today?"
+    "How are AI-assisted code review tools changing review speed and the share of defects found?",
+    "Is one reviewer per change enough outside companies with Google's tooling and test infrastructure?",
+    "Do the 200-400 line limits from the Cisco study still hold for today's pull request workflows?"
   ]
 }
