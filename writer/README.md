@@ -17,10 +17,7 @@ cp .env.example .env             # then put your OPENAI_API_KEY in .env
 ## Run
 
 ```bash
-python run_writer.py \
-  --objective "Write a 400-word explainer on what MCP is, for CS students." \
-  --resources sample_data \
-  --thread demo-1
+python run_writer.py --objective "Write a 400-word explainer on what MCP is, for CS students." --resources sample_data --thread demo-1
 ```
 
 You will see each tool call as it happens. The draft is saved in `output/`.

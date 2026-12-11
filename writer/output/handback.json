@@ -1,11 +1,10 @@
 {
-  "objective": "Write a 300-word explainer on what MCP is, for CS students.",
+  "objective": "Write a 400-word explainer on what MCP is, for CS students.",
   "gaps": [
-    "Need more authoritative sources detailing MCP architecture components (hosts, clients, servers) and the data flow between them.",
-    "Need concrete definitions or examples of MCP's JSON-RPC interface and the transports it uses (e.g., stdio, Streamable HTTP).",
-    "Need more up-to-date information on MCP releases and the deprecation of features beyond the 2026-07-28 note (for example, any newer changes, migrations, or schemas).",
-    "Need current information on how many production MCP servers exist today (production footprint)."
+    "What responsibilities do MCP hosts, clients, and servers have, and how do they interact during a typical MCP session?",
+    "How does an MCP server expose resources, prompts, and tools, and what are the basic request/response or initialization steps?",
+    "What are the practical steps and design considerations for building a minimal MCP server for a CS-student audience, supported by reliable sources?"
   ],
   "draft_so_far": {},
-  "created_at": "2026-11-23T19:39:35.849209+00:00"
+  "created_at": "2026-12-09T20:39:02.476346+00:00"
 }
