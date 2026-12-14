@@ -1,4 +1,3 @@
-
 """
 State Definitions and Pydantic Schemas for Research Agent
 
@@ -7,7 +6,7 @@ the research agent workflow, including researcher state management and output sc
 """
 
 import operator
-from typing_extensions import TypedDict, Annotated, List, Sequence
+from typing_extensions import TypedDict, Annotated, List, Sequence, Literal
 from pydantic import BaseModel, Field
 from langchain_core.messages import BaseMessage
 from langgraph.graph.message import add_messages
@@ -25,6 +24,7 @@ class ResearcherState(TypedDict):
     researcher_messages: Annotated[Sequence[BaseMessage], add_messages]
     tool_call_iterations: int
     research_topic: str
+    source_mode: str  # "scholarly" or "general" (see source_policy.py)
     compressed_research: str
     raw_notes: Annotated[List[str], operator.add]
 
@@ -63,3 +63,12 @@ class Summary(BaseModel):
     """Schema for webpage content summarization."""
     summary: str = Field(description="Concise summary of the webpage content")
     key_excerpts: str = Field(description="Important quotes and excerpts from the content")
+
+
+class SourceMode(BaseModel):
+    """Schema for the per-query source decision."""
+    mode: Literal["scholarly", "general", "open"] = Field(
+        description=("scholarly: only scholarly/scientific/reference sites. general: the open web, minus the exclude list. "
+                     "open: any website with no exclusions, including social media, marketplaces and forums."),
+    )
+    reasoning: str = Field(description="One sentence explaining the choice.")
