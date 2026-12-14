@@ -121,9 +121,16 @@ def main() -> None:
                         os.makedirs("outputs", exist_ok=True)
                         with open("outputs/research_output.json", "w", encoding="utf-8") as f:
                             json.dump(data, f, indent=2, ensure_ascii=False)
+                        with open(f"outputs/research_{task['id']}.json", "w", encoding="utf-8") as f:
+                            json.dump(data, f, indent=2, ensure_ascii=False)
                         print(f"Done: {len(data.get('findings', []))} findings.")
                         print("Saved to outputs/research_output.json")
-                return
+                print("Context ID:", task["contextId"])
+                followup = input("What additional information do you need? (Enter to finish): ").strip()
+                if not followup:
+                    return
+                task = wait_for_task(http, send(http, followup, context_id=task["contextId"]))
+                continue
 
             print(f"Stopped with state {state}:\n{status_text(task)}")
             return

@@ -18,16 +18,20 @@ st.caption(f"Connected to {URL}")
 
 # ----- session state -----
 ss = st.session_state
-ss.setdefault("messages", [])        
+ss.setdefault("messages", [])
 ss.setdefault("task_id", None)       # set only while the agent is waiting for our answer
 ss.setdefault("context_id", None)
 ss.setdefault("last_output", None)   # latest findings JSON, for download
+ss.setdefault("last_report", None)   # latest markdown report from the writer
 
 with st.sidebar:
     if st.button("New conversation"):
-        for k in ("messages", "task_id", "context_id", "last_output"):
+        for k in ("messages", "task_id", "context_id", "last_output", "last_report"):
             ss.pop(k, None)
         st.rerun()
+    if ss.last_report:
+        st.download_button("Download report (Markdown)", data=ss.last_report,
+                           file_name="report.md", mime="text/markdown")
     if ss.last_output:
         st.download_button(
             "Download findings (JSON)",
@@ -66,7 +70,7 @@ def run(text: str) -> dict:
                     task = res.get("task", res)
                 except (httpx.HTTPError, RuntimeError):
                     pass  # transient tunnel/server hiccup: keep polling
-                status.update(label=f"Researching... {int(time.time() - start)}s")
+                status.update(label=f"{status_text(task) or 'Working'} {int(time.time() - start)}s")
             status.update(label="Finished", state="complete")
     return task
 
@@ -75,6 +79,10 @@ def run(text: str) -> dict:
 for m in ss.messages:
     with st.chat_message(m["role"]):
         st.markdown(m["content"])
+        if m.get("research"):
+            with st.expander("Researcher output (what the writer received)"):
+                st.markdown(m["research"])
+                st.json(m["research_json"], expanded=False)
 
 # ----- input -----
 placeholder = "Type your answer..." if ss.task_id else "Ask a research question..."
@@ -83,6 +91,7 @@ if prompt := st.chat_input(placeholder):
     with st.chat_message("user"):
         st.markdown(prompt)
 
+    research = research_json = None   # the researcher's output, shown in an expander
     try:
         task = run(prompt)
         state = task["status"]["state"]
@@ -93,14 +102,23 @@ if prompt := st.chat_input(placeholder):
         elif state == "TASK_STATE_COMPLETED":
             ss.task_id = ss.context_id = None
             reply = "Done, but no findings came back."
+            report = None
             for art in task.get("artifacts", []):
                 for part in art.get("parts", []):
+                    text = part.get("text", "")
+                    if art.get("name", "").endswith(".md"):
+                        report = text                 # the writer's finished document
+                        continue
                     try:
-                        data = json.loads(part.get("text", ""))
+                        data = json.loads(text)
                     except json.JSONDecodeError:
                         continue
                     ss.last_output = data
-                    reply = format_output(data)
+                    research, research_json = format_output(data), data
+                    reply = research
+            if report:
+                ss.last_report = report
+                reply = report
         else:
             ss.task_id = ss.context_id = None
             reply = f"Stopped with state `{state}`:\n\n{status_text(task)}"
@@ -108,5 +126,6 @@ if prompt := st.chat_input(placeholder):
         ss.task_id = ss.context_id = None
         reply = f"Request failed:\n\n```\n{e}\n```"
 
-    ss.messages.append({"role": "assistant", "content": reply})
+    ss.messages.append({"role": "assistant", "content": reply,
+                        "research": research, "research_json": research_json})
     st.rerun()
